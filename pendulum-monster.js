@@ -50,6 +50,17 @@ const PENDULUM_PRESETS = {
     showRank: true,
     showExtraInput: false,
     showEffectCb: true,
+    hideTuner: true,
+    descFont: "ITCStoneSerif",
+  },
+  ritual: {
+    frame: "gambar/fr-m-pendulum-ritual-half.png",
+    speciesEffect: "",
+    speciesExtra: "Ritual",
+    showLevel: true,
+    showRank: false,
+    showExtraInput: false,
+    showEffectCb: true,
     descFont: "ITCStoneSerif",
   },
 };
@@ -143,6 +154,7 @@ const textboxPresetSelect = document.getElementById("textbox-preset");
 const typeMonsterSelect = document.getElementById("type-monster");
 const extraGroup = document.getElementById("extra-group");
 const extraSelect = document.getElementById("extra-select");
+const tunerCbGroup = document.getElementById("tuner-cb-group");
 const tunerCb = document.getElementById("tuner-cb");
 const effectCbGroup = document.getElementById("effect-cb-group");
 const effectCb = document.getElementById("effect-cb");
@@ -207,6 +219,12 @@ function syncPresetUI() {
   rankGroup.classList.toggle("hidden", !preset.showRank);
   extraGroup.classList.toggle("hidden", !preset.showExtraInput);
   effectCbGroup.classList.toggle("hidden", !preset.showEffectCb);
+  if (tunerCbGroup) {
+    tunerCbGroup.classList.toggle("hidden", Boolean(preset.hideTuner));
+  }
+  if (preset.hideTuner) {
+    tunerCb.checked = false;
+  }
 }
 
 function getCharacterRect(img, mode) {
