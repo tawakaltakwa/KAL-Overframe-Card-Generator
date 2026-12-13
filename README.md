@@ -1,3 +1,14 @@
 # Overframe Card Generator
 
-Membutuhkan Python 3 dan nodejs untuk menjalankan server statis.
+Recomended use 2 image, 1 as background and 1 as foreground character with transparent background.
+If using 1 image, use it as background instead, then hide the character image.
+
+- Sample Result 1
+    ![sample1](sample-result/cyber-tech-alligator-desc.png)
+- Sample Result 2 without crop character
+    ![sample2](sample-result/cyber-tech-alligator-desc-o.png)
+
+<br>
+Try:
+
+[Overframe Card Generator](https://tawakaltakwa.github.io/KAL-Overframe-Card-Generator/)
