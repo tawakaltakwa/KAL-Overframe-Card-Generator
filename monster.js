@@ -127,6 +127,7 @@ const rankGroup = document.getElementById("rank-group");
 const rankInput = document.getElementById("rank-input");
 const linkGroup = document.getElementById("link-group");
 const linkArrowCbs = document.querySelectorAll(".link-arrow-cb");
+const linkCountLabel = document.getElementById("link-count-label");
 const typeMonsterSelect = document.getElementById("type-monster");
 const extraGroup = document.getElementById("extra-group");
 const extraSelect = document.getElementById("extra-select");
@@ -459,6 +460,9 @@ async function renderCard() {
   const activeArrows = Array.from(linkArrowCbs)
     .filter((cb) => cb.checked)
     .map((cb) => cb.value);
+  if (linkCountLabel) {
+    linkCountLabel.textContent = `LINK-${activeArrows.length}`;
+  }
 
   try {
     const [bgImg, frameImg, charImg, orbImg, textBoxImg, levelImg, rankImg, ...arrowImgs] =
