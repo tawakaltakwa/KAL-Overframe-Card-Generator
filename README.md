@@ -1,5 +1,6 @@
 # Overframe Card Generator
 
+Create custom Yu-Gi-Oh Overframe Card.<br>
 Recomended use 2 image, 1 as background and 1 as foreground character with transparent background.
 If using 1 image, use it as background instead, then hide the character image.
 
