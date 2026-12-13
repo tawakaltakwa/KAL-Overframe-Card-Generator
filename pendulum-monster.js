@@ -63,6 +63,19 @@ const PENDULUM_PRESETS = {
     showEffectCb: true,
     descFont: "ITCStoneSerif",
   },
+  link: {
+    frame: "gambar/fr-m-pendulum-link-half.png",
+    speciesEffect: "",
+    speciesExtra: "Link",
+    showLevel: false,
+    showRank: false,
+    showLink: true,
+    showExtraInput: false,
+    showEffectCb: true,
+    hideTuner: true,
+    showDef: false,
+    descFont: "ITCStoneSerif",
+  },
 };
 
 const TEXTBOX_LAYOUTS = {
@@ -137,6 +150,17 @@ const TEXTBOX_LAYOUTS = {
   },
 };
 
+const LINK_ARROW_POSITIONS = {
+  "top-L": { src: "gambar/arrow-top-L.png", x: 10, y: 10, w: 112, h: 112 },
+  top: { src: "gambar/arrow-top.png", x: 520, y: 10, w: 160, h: 86 },
+  "top-R": { src: "gambar/arrow-top-R.png", x: 1078, y: 10, w: 112, h: 112 },
+  left: { src: "gambar/arrow-left.png", x: 10, y: 740, w: 86, h: 160 },
+  right: { src: "gambar/arrow-right.png", x: 1104, y: 740, w: 86, h: 160 },
+  "bot-L": { src: "gambar/arrow-bot-L.png", x: 10, y: 1630, w: 112, h: 112 },
+  bottom: { src: "gambar/arrow-bottom.png", x: 520, y: 1654, w: 160, h: 86 },
+  "bot-R": { src: "gambar/arrow-bot-R.png", x: 1078, y: 1630, w: 112, h: 112 },
+};
+
 const canvas = document.getElementById("card-canvas");
 const ctx = canvas.getContext("2d");
 
@@ -149,6 +173,9 @@ const levelGroup = document.getElementById("level-group");
 const levelInput = document.getElementById("level-input");
 const rankGroup = document.getElementById("rank-group");
 const rankInput = document.getElementById("rank-input");
+const linkGroup = document.getElementById("link-group");
+const linkArrowCbs = document.querySelectorAll(".link-arrow-cb");
+const linkCountLabel = document.getElementById("link-count-label");
 const scaleInput = document.getElementById("scale-input");
 const textboxPresetSelect = document.getElementById("textbox-preset");
 const typeMonsterSelect = document.getElementById("type-monster");
@@ -159,6 +186,7 @@ const tunerCb = document.getElementById("tuner-cb");
 const effectCbGroup = document.getElementById("effect-cb-group");
 const effectCb = document.getElementById("effect-cb");
 const atkInput = document.getElementById("atk-input");
+const defGroup = document.getElementById("def-group");
 const defInput = document.getElementById("def-input");
 const pendulumDescInput = document.getElementById("pendulum-desc");
 const cardDescInput = document.getElementById("card-desc");
@@ -219,6 +247,12 @@ function syncPresetUI() {
   rankGroup.classList.toggle("hidden", !preset.showRank);
   extraGroup.classList.toggle("hidden", !preset.showExtraInput);
   effectCbGroup.classList.toggle("hidden", !preset.showEffectCb);
+  if (linkGroup) {
+    linkGroup.classList.toggle("hidden", !preset.showLink);
+  }
+  if (defGroup) {
+    defGroup.classList.toggle("hidden", preset.showDef === false);
+  }
   if (tunerCbGroup) {
     tunerCbGroup.classList.toggle("hidden", Boolean(preset.hideTuner));
   }
@@ -355,7 +389,9 @@ function drawStars(img, count, alignRight) {
 
 function buildSpeciesText(preset) {
   const parts = [typeMonsterSelect.value, "Pendulum"];
-  if (!preset.showExtraInput && preset.speciesExtra) {
+  if (preset.showExtraInput && extraSelect.value) {
+    parts.push(extraSelect.value);
+  } else if (preset.speciesExtra) {
     parts.push(preset.speciesExtra);
   }
   if (tunerCb.checked) {
@@ -427,7 +463,7 @@ function drawAutoFitText(text, fontFamily, initialSize, x, y, maxWidth, maxHeigh
   ctx.restore();
 }
 
-function drawPendulumTextBoxContent(preset, layout, scaleLeftImg, scaleRightImg) {
+function drawPendulumTextBoxContent(preset, layout, scaleLeftImg, scaleRightImg, linkCount = 0) {
   const rawScale = parseInt(scaleInput.value, 10);
   const scaleValue = Number.isNaN(rawScale) ? 1 : Math.max(0, Math.min(13, rawScale));
   const scaleText = String(scaleValue);
@@ -499,8 +535,19 @@ function drawPendulumTextBoxContent(preset, layout, scaleLeftImg, scaleRightImg)
   ctx.textAlign = "right";
   ctx.shadowColor = "rgba(255, 255, 255, 0.9)";
   ctx.shadowBlur = 4;
-  ctx.font = '52px "MatrixSmallCaps", serif';
-  ctx.fillText(`ATK/ ${atkVal}  DEF/ ${defVal}`, layout.statsRightX, layout.statsY);
+
+  if (preset.showLink) {
+    const linkText = `LINK-${linkCount}`;
+    ctx.font = '38px "Popstar", sans-serif';
+    const linkW = ctx.measureText(linkText).width;
+    ctx.fillText(linkText, layout.statsRightX, layout.statsY + 4);
+
+    ctx.font = '52px "MatrixSmallCaps", serif';
+    ctx.fillText(`ATK/ ${atkVal}`, layout.statsRightX - linkW - 24, layout.statsY);
+  } else {
+    ctx.font = '52px "MatrixSmallCaps", serif';
+    ctx.fillText(`ATK/ ${atkVal}  DEF/ ${defVal}`, layout.statsRightX, layout.statsY);
+  }
   ctx.restore();
 }
 
@@ -513,6 +560,13 @@ async function renderCard() {
   charZoomGroup.classList.toggle("hidden", charModeSelect.value !== "manual");
   charZoomLevel.value = String(Math.round(charZoom * 100));
 
+  const activeArrows = Array.from(linkArrowCbs)
+    .filter((cb) => cb.checked)
+    .map((cb) => cb.value);
+  if (linkCountLabel) {
+    linkCountLabel.textContent = `LINK-${activeArrows.length}`;
+  }
+
   try {
     const [
       bgImg,
@@ -524,6 +578,7 @@ async function renderCard() {
       scaleRightImg,
       levelImg,
       rankImg,
+      ...arrowImgs
     ] = await Promise.all([
       loadImage(bgSrc),
       loadImage(preset.frame),
@@ -534,6 +589,9 @@ async function renderCard() {
       loadImage("gambar/scale-kanan.png"),
       preset.showLevel ? loadImage("gambar/level.png") : Promise.resolve(null),
       preset.showRank ? loadImage("gambar/rank.png") : Promise.resolve(null),
+      ...(preset.showLink
+        ? activeArrows.map((key) => loadImage(LINK_ARROW_POSITIONS[key].src))
+        : []),
     ]);
 
     const charRect = toggleCharacter.checked
@@ -589,7 +647,17 @@ async function renderCard() {
       if (textBoxImg) {
         ctx.drawImage(textBoxImg, layout.boxX, layout.boxY, layout.boxW, layout.boxH);
       }
-      drawPendulumTextBoxContent(preset, layout, scaleLeftImg, scaleRightImg);
+      drawPendulumTextBoxContent(preset, layout, scaleLeftImg, scaleRightImg, activeArrows.length);
+
+      if (preset.showLink) {
+        activeArrows.forEach((key, idx) => {
+          const pos = LINK_ARROW_POSITIONS[key];
+          const img = arrowImgs[idx];
+          if (img && pos) {
+            ctx.drawImage(img, pos.x, pos.y, pos.w, pos.h);
+          }
+        });
+      }
     }
 
     ctx.restore();
@@ -708,6 +776,8 @@ presetSelect.addEventListener("change", () => {
   bgModeSelect,
 ].forEach((el) => el.addEventListener("change", renderCard));
 
+linkArrowCbs.forEach((cb) => cb.addEventListener("change", renderCard));
+
 [cardNameInput, levelInput, rankInput, scaleInput, atkInput, defInput, pendulumDescInput, cardDescInput].forEach(
   (el) => el.addEventListener("input", renderCard)
 );
@@ -731,6 +801,7 @@ Promise.allSettled([
   document.fonts.load('120px "MatrixSmallCaps"'),
   document.fonts.load('36px "ITCStoneSerif"'),
   document.fonts.load('36px "StoneSerifMedium"'),
+  document.fonts.load('38px "Popstar"'),
   document.fonts.ready,
 ]).then(() => {
   renderCard();

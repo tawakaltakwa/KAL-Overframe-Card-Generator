@@ -1,33 +1,35 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Yu-Gi-Oh! Over-Frame Card Generator</title>
+  <title>Yu-Gi-Oh! Overframe Card Generator</title>
   <link rel="stylesheet" href="style.css?v=2" />
 </head>
+
 <body class="app-page">
   <div class="app-layout">
     <aside class="controls-panel">
       <header class="panel-header">
         <a href="index.html" class="back-link">&larr; Main Menu</a>
-        <h1>Over-Frame Generator</h1>
-        <p>Spell &amp; Trap Card Maker (1200 &times; 1750)</p>
+        <h1>Spell &amp; Trap Generator</h1>
+        <p>(1200 &times; 1750)</p>
       </header>
 
       <form id="card-form" class="controls-form" onsubmit="return false;">
         <div class="form-group">
           <label for="preset-select">Preset Kartu</label>
           <select id="preset-select">
-            <option value="normal-spell" selected>1. Normal Spell Card</option>
-            <option value="ritual-spell">2. Ritual Spell Card</option>
-            <option value="equip-spell">3. Equip Spell Card</option>
-            <option value="continuous-spell">4. Continuous Spell Card</option>
-            <option value="quickplay-spell">5. Quick-play Spell Card</option>
-            <option value="field-spell">6. Field Spell Card</option>
-            <option value="normal-trap">7. Normal Trap Card</option>
-            <option value="continuous-trap">8. Continuous Trap Card</option>
-            <option value="counter-trap">9. Counter Trap Card</option>
+            <option value="normal-spell" selected>1. Normal Spell</option>
+            <option value="ritual-spell">2. Ritual Spell</option>
+            <option value="equip-spell">3. Equip Spell</option>
+            <option value="continuous-spell">4. Continuous Spell</option>
+            <option value="quickplay-spell">5. Quick-play Spell</option>
+            <option value="field-spell">6. Field Spell</option>
+            <option value="normal-trap">7. Normal Trap</option>
+            <option value="continuous-trap">8. Continuous Trap</option>
+            <option value="counter-trap">9. Counter Trap</option>
           </select>
         </div>
 
@@ -40,21 +42,13 @@
 
         <div class="form-group">
           <label for="card-name">Nama Kartu</label>
-          <input
-            type="text"
-            id="card-name"
-            value="Harpie's Feather Duster"
-            placeholder="Masukkan nama kartu..."
-          />
+          <input type="text" id="card-name" value="Harpie's Feather Duster" placeholder="Masukkan nama kartu..." />
         </div>
 
         <div class="form-group">
           <label for="card-desc">Deskripsi / Efek Kartu</label>
-          <textarea
-            id="card-desc"
-            rows="4"
-            placeholder="Masukkan efek kartu..."
-          >Destroy all Spells and Traps your opponent controls.</textarea>
+          <textarea id="card-desc" rows="4"
+            placeholder="Masukkan efek kartu...">Destroy all Spells and Traps your opponent controls.</textarea>
         </div>
 
         <div class="divider"></div>
@@ -86,16 +80,22 @@
             <button type="button" id="char-reset" class="btn-secondary">Reset</button>
           </div>
           <p class="helper-text">
-            Posisi karakter dapat diatur dengan drag mouse langsung pada preview, atau menggunakan tombol panah di bawah.
+            Posisi karakter dapat diatur dengan drag mouse langsung pada preview, atau menggunakan tombol panah di
+            bawah.
           </p>
           <div class="pos-controls">
-            <button type="button" class="btn-secondary pos-btn" data-dx="0" data-dy="-20" title="Geser Atas">&#9650;</button>
+            <button type="button" class="btn-secondary pos-btn" data-dx="0" data-dy="-20"
+              title="Geser Atas">&#9650;</button>
             <div class="pos-row">
-              <button type="button" class="btn-secondary pos-btn" data-dx="-20" data-dy="0" title="Geser Kiri">&#9664;</button>
-              <button type="button" id="char-pos-reset" class="btn-secondary pos-reset-btn" title="Reset Posisi">Center</button>
-              <button type="button" class="btn-secondary pos-btn" data-dx="20" data-dy="0" title="Geser Kanan">&#9654;</button>
+              <button type="button" class="btn-secondary pos-btn" data-dx="-20" data-dy="0"
+                title="Geser Kiri">&#9664;</button>
+              <button type="button" id="char-pos-reset" class="btn-secondary pos-reset-btn"
+                title="Reset Posisi">Center</button>
+              <button type="button" class="btn-secondary pos-btn" data-dx="20" data-dy="0"
+                title="Geser Kanan">&#9654;</button>
             </div>
-            <button type="button" class="btn-secondary pos-btn" data-dx="0" data-dy="20" title="Geser Bawah">&#9660;</button>
+            <button type="button" class="btn-secondary pos-btn" data-dx="0" data-dy="20"
+              title="Geser Bawah">&#9660;</button>
           </div>
         </div>
 
@@ -147,4 +147,5 @@
 
   <script src="app.js?v=4"></script>
 </body>
+
 </html>

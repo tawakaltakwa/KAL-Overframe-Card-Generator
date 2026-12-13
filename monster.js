@@ -527,7 +527,14 @@ async function renderCard() {
         drawStars(levelImg, parseInt(levelInput.value, 10) || 4, true);
       } else if (preset.showRank) {
         drawStars(rankImg, parseInt(rankInput.value, 10) || 4, false);
-      } else if (preset.showLink) {
+      }
+
+      if (textBoxImg) {
+        ctx.drawImage(textBoxImg, 58, 1286, 1084, 384);
+      }
+      drawMonsterTextBoxContent(preset, activeArrows.length);
+
+      if (preset.showLink) {
         activeArrows.forEach((key, idx) => {
           const pos = LINK_ARROW_POSITIONS[key];
           const img = arrowImgs[idx];
@@ -536,11 +543,6 @@ async function renderCard() {
           }
         });
       }
-
-      if (textBoxImg) {
-        ctx.drawImage(textBoxImg, 58, 1286, 1084, 384);
-      }
-      drawMonsterTextBoxContent(preset, activeArrows.length);
     }
 
     ctx.restore();

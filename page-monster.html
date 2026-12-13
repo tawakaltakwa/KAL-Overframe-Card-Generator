@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Yu-Gi-Oh! Over-Frame Monster Generator</title>
+  <title>Yu-Gi-Oh! Overframe Monster Generator</title>
   <link rel="stylesheet" href="style.css?v=2" />
 </head>
 
@@ -14,15 +14,15 @@
       <header class="panel-header">
         <a href="index.html" class="back-link">&larr; Main Menu</a>
         <h1>Monster Generator</h1>
-        <p>Over-Frame Monster Card Maker (1200 &times; 1750)</p>
+        <p>(1200 &times; 1750)</p>
       </header>
 
       <form id="monster-form" class="controls-form" onsubmit="return false;">
         <div class="form-group">
           <label for="preset-select">Preset Monster</label>
           <select id="preset-select">
-            <option value="normal" selected>1. NormalMonster</option>
-            <option value="effect">2. MonsterEffect</option>
+            <option value="normal" selected>1. Normal Monster</option>
+            <option value="effect">2. Monster Effect</option>
             <option value="token">3. Token</option>
             <option value="ritual">4. Ritual</option>
             <option value="fusion">5. Fusion</option>
@@ -59,12 +59,12 @@
 
         <div class="form-group" id="level-group">
           <label for="level-input">Level (1 - 12)</label>
-          <input type="number" id="level-input" min="1" max="12" value="4" />
+          <input type="number" id="level-input" min="1" max="12" value="4" style="width: 50px; text-align: center;" />
         </div>
 
         <div class="form-group hidden" id="rank-group">
           <label for="rank-input">Rank (1 - 12)</label>
-          <input type="number" id="rank-input" min="1" max="12" value="4" />
+          <input type="number" id="rank-input" min="1" max="12" value="4" style="width: 50px; text-align: center;" />
         </div>
 
         <div class="form-group hidden" id="link-group">

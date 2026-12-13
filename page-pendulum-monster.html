@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Yu-Gi-Oh! Over-Frame Pendulum Monster Generator</title>
+  <title>Yu-Gi-Oh! Overframe Pendulum Monster Generator</title>
   <link rel="stylesheet" href="style.css?v=2" />
 </head>
 
@@ -14,7 +14,7 @@
       <header class="panel-header">
         <a href="index.html" class="back-link">&larr; Main Menu</a>
         <h1>Pendulum Monster Generator</h1>
-        <p>Over-Frame Pendulum Card Maker (1200 &times; 1750)</p>
+        <p>(1200 &times; 1750)</p>
       </header>
 
       <form id="pendulum-form" class="controls-form" onsubmit="return false;">
@@ -23,10 +23,11 @@
           <select id="preset-select">
             <option value="normal">1. Normal Pendulum</option>
             <option value="effect" selected>2. Effect Pendulum</option>
-            <option value="fusion">3. Fusion Pendulum</option>
-            <option value="synchro">4. Synchro Pendulum</option>
-            <option value="xyz">5. XYZ Pendulum</option>
-            <option value="ritual">6. Ritual Pendulum</option>
+            <option value="ritual">3. Ritual Pendulum</option>
+            <option value="fusion">4. Fusion Pendulum</option>
+            <option value="synchro">5. Synchro Pendulum</option>
+            <option value="xyz">6. XYZ Pendulum</option>
+            <option value="link">7. Link Pendulum</option>
           </select>
         </div>
 
@@ -58,17 +59,33 @@
         <div class="inline-two">
           <div class="form-group" id="level-group">
             <label for="level-input">Level (1 - 12)</label>
-            <input type="number" id="level-input" min="1" max="12" value="4" />
+            <input type="number" id="level-input" min="1" max="12" value="4" style="width: 50px; text-align: center;" />
           </div>
 
           <div class="form-group hidden" id="rank-group">
             <label for="rank-input">Rank (1 - 12)</label>
-            <input type="number" id="rank-input" min="1" max="12" value="4" />
+            <input type="number" id="rank-input" min="1" max="12" value="4" style="width: 50px; text-align: center;" />
           </div>
 
           <div class="form-group">
             <label for="scale-input">Pendulum Scale (0 - 13)</label>
-            <input type="number" id="scale-input" min="0" max="13" value="3" />
+            <input type="number" id="scale-input" min="0" max="13" value="3" style="width: 50px; text-align: center;" />
+          </div>
+        </div>
+
+        <div class="form-group hidden" id="link-group">
+          <label>Link Arrows</label>
+          <div class="link-arrow-grid">
+            <label class="link-arrow-item"><input type="checkbox" class="link-arrow-cb" value="top-L" /> &#8598;</label>
+            <label class="link-arrow-item"><input type="checkbox" class="link-arrow-cb" value="top" /> &#8593;</label>
+            <label class="link-arrow-item"><input type="checkbox" class="link-arrow-cb" value="top-R" /> &#8599;</label>
+            <label class="link-arrow-item"><input type="checkbox" class="link-arrow-cb" value="left" /> &#8592;</label>
+            <div class="link-arrow-center" id="link-count-label">LINK</div>
+            <label class="link-arrow-item"><input type="checkbox" class="link-arrow-cb" value="right" /> &#8594;</label>
+            <label class="link-arrow-item"><input type="checkbox" class="link-arrow-cb" value="bot-L" /> &#8601;</label>
+            <label class="link-arrow-item"><input type="checkbox" class="link-arrow-cb" value="bottom" />
+              &#8595;</label>
+            <label class="link-arrow-item"><input type="checkbox" class="link-arrow-cb" value="bot-R" /> &#8600;</label>
           </div>
         </div>
 
@@ -139,7 +156,7 @@
             <label for="atk-input">ATK</label>
             <input type="text" id="atk-input" maxlength="4" value="1700" placeholder="0 / ?" />
           </div>
-          <div class="form-group">
+          <div class="form-group" id="def-group">
             <label for="def-input">DEF</label>
             <input type="text" id="def-input" maxlength="4" value="1400" placeholder="0 / ?" />
           </div>
@@ -147,8 +164,7 @@
 
         <div class="form-group">
           <label for="pendulum-desc">Deskripsi Pendulum</label>
-          <textarea id="pendulum-desc" rows="3"
-            placeholder="Masukkan efek pendulum...">Deskripsi pendulum</textarea>
+          <textarea id="pendulum-desc" rows="3" placeholder="Masukkan efek pendulum...">Deskripsi pendulum</textarea>
         </div>
 
         <div class="form-group">
