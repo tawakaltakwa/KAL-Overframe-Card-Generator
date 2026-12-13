@@ -1,0 +1,686 @@
+const CARD_WIDTH = 1200;
+const CARD_HEIGHT = 1750;
+
+const MONSTER_PRESETS = {
+  normal: {
+    frame: "gambar/fr-m-normal-half.png",
+    speciesEffect: "Normal",
+    speciesExtra: "",
+    showLevel: true,
+    showRank: false,
+    showLink: false,
+    showExtraInput: false,
+    showEffectCb: false,
+    showDef: true,
+    descFont: "StoneSerifMedium",
+  },
+  effect: {
+    frame: "gambar/fr-m-effect-half.png",
+    speciesEffect: "Effect",
+    speciesExtra: "",
+    showLevel: true,
+    showRank: false,
+    showLink: false,
+    showExtraInput: true,
+    showEffectCb: false,
+    showDef: true,
+    descFont: "ITCStoneSerif",
+  },
+  token: {
+    frame: "gambar/fr-m-token-half.png",
+    speciesEffect: "",
+    speciesExtra: "",
+    showLevel: true,
+    showRank: false,
+    showLink: false,
+    showExtraInput: false,
+    showEffectCb: false,
+    showDef: true,
+    descFont: "ITCStoneSerif",
+  },
+  ritual: {
+    frame: "gambar/fr-m-ritual-half.png",
+    speciesEffect: "",
+    speciesExtra: "Ritual",
+    showLevel: true,
+    showRank: false,
+    showLink: false,
+    showExtraInput: false,
+    showEffectCb: true,
+    showDef: true,
+    descFont: "ITCStoneSerif",
+  },
+  fusion: {
+    frame: "gambar/fr-m-fusion-half.png",
+    speciesEffect: "",
+    speciesExtra: "Fusion",
+    showLevel: true,
+    showRank: false,
+    showLink: false,
+    showExtraInput: false,
+    showEffectCb: true,
+    showDef: true,
+    descFont: "ITCStoneSerif",
+  },
+  synchro: {
+    frame: "gambar/fr-m-synchro-half.png",
+    speciesEffect: "",
+    speciesExtra: "Synchro",
+    showLevel: true,
+    showRank: false,
+    showLink: false,
+    showExtraInput: false,
+    showEffectCb: true,
+    showDef: true,
+    descFont: "ITCStoneSerif",
+  },
+  xyz: {
+    frame: "gambar/fr-m-xyz-half.png",
+    speciesEffect: "",
+    speciesExtra: "XYZ",
+    showLevel: false,
+    showRank: true,
+    showLink: false,
+    showExtraInput: false,
+    showEffectCb: true,
+    hideTuner: true,
+    showDef: true,
+    descFont: "ITCStoneSerif",
+  },
+  link: {
+    frame: "gambar/fr-m-link-half.png",
+    speciesEffect: "",
+    speciesExtra: "Link",
+    showLevel: false,
+    showRank: false,
+    showLink: true,
+    showExtraInput: false,
+    showEffectCb: true,
+    hideTuner: true,
+    showDef: false,
+    descFont: "ITCStoneSerif",
+  },
+};
+
+const LINK_ARROW_POSITIONS = {
+  "top-L": { src: "gambar/arrow-top-L.png", x: 96, y: 278, w: 112, h: 112 },
+  top: { src: "gambar/arrow-top.png", x: 520, y: 262, w: 160, h: 86 },
+  "top-R": { src: "gambar/arrow-top-R.png", x: 992, y: 278, w: 112, h: 112 },
+  left: { src: "gambar/arrow-left.png", x: 76, y: 740, w: 86, h: 160 },
+  right: { src: "gambar/arrow-right.png", x: 1038, y: 740, w: 86, h: 160 },
+  "bot-L": { src: "gambar/arrow-bot-L.png", x: 96, y: 1164, w: 112, h: 112 },
+  bottom: { src: "gambar/arrow-bottom.png", x: 520, y: 1196, w: 160, h: 86 },
+  "bot-R": { src: "gambar/arrow-bot-R.png", x: 992, y: 1164, w: 112, h: 112 },
+};
+
+const canvas = document.getElementById("card-canvas");
+const ctx = canvas.getContext("2d");
+
+const presetSelect = document.getElementById("preset-select");
+const toggleDescriptor = document.getElementById("toggle-descriptor");
+const toggleCharacter = document.getElementById("toggle-character");
+const cardNameInput = document.getElementById("card-name");
+const orbSelect = document.getElementById("orb-select");
+const levelGroup = document.getElementById("level-group");
+const levelInput = document.getElementById("level-input");
+const rankGroup = document.getElementById("rank-group");
+const rankInput = document.getElementById("rank-input");
+const linkGroup = document.getElementById("link-group");
+const linkArrowCbs = document.querySelectorAll(".link-arrow-cb");
+const typeMonsterSelect = document.getElementById("type-monster");
+const extraGroup = document.getElementById("extra-group");
+const extraSelect = document.getElementById("extra-select");
+const tunerCbGroup = document.getElementById("tuner-cb-group");
+const tunerCb = document.getElementById("tuner-cb");
+const effectCbGroup = document.getElementById("effect-cb-group");
+const effectCb = document.getElementById("effect-cb");
+const atkInput = document.getElementById("atk-input");
+const defGroup = document.getElementById("def-group");
+const defInput = document.getElementById("def-input");
+const cardDescInput = document.getElementById("card-desc");
+
+const bgUpload = document.getElementById("bg-upload");
+const bgReset = document.getElementById("bg-reset");
+const bgModeSelect = document.getElementById("bg-mode");
+const charUpload = document.getElementById("char-upload");
+const charReset = document.getElementById("char-reset");
+const charModeSelect = document.getElementById("char-mode");
+const charCropSelect = document.getElementById("char-crop");
+const charZoomGroup = document.getElementById("char-zoom-group");
+const charZoomLevel = document.getElementById("char-zoom-level");
+const charZoomIn = document.getElementById("char-zoom-in");
+const charZoomOut = document.getElementById("char-zoom-out");
+const charPosReset = document.getElementById("char-pos-reset");
+const posButtons = document.querySelectorAll(".pos-btn");
+const generateBtn = document.getElementById("generate-btn");
+
+const imageCache = new Map();
+let customBgUrl = null;
+let customCharUrl = null;
+let charOffsetX = 0;
+let charOffsetY = 0;
+let charZoom = 1;
+let isDraggingChar = false;
+let dragStartX = 0;
+let dragStartY = 0;
+let dragInitialOffsetX = 0;
+let dragInitialOffsetY = 0;
+
+function loadImage(src) {
+  if (!src) return Promise.resolve(null);
+  if (imageCache.has(src)) return imageCache.get(src);
+
+  const promise = new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = (err) => reject(err);
+    img.src = src;
+  });
+  imageCache.set(src, promise);
+  return promise;
+}
+
+function readFileAsDataUrl(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+function syncPresetUI() {
+  const preset = MONSTER_PRESETS[presetSelect.value] || MONSTER_PRESETS.normal;
+  levelGroup.classList.toggle("hidden", !preset.showLevel);
+  rankGroup.classList.toggle("hidden", !preset.showRank);
+  linkGroup.classList.toggle("hidden", !preset.showLink);
+  extraGroup.classList.toggle("hidden", !preset.showExtraInput);
+  tunerCbGroup.classList.toggle("hidden", Boolean(preset.hideTuner));
+  effectCbGroup.classList.toggle("hidden", !preset.showEffectCb);
+  defGroup.classList.toggle("hidden", !preset.showDef);
+}
+
+function getCharacterRect(img, mode) {
+  if (!img) return null;
+  const iw = img.naturalWidth || img.width;
+  const ih = img.naturalHeight || img.height;
+
+  if (mode === "stretch") {
+    return { x: charOffsetX, y: charOffsetY, w: CARD_WIDTH, h: CARD_HEIGHT };
+  }
+  if (mode === "fit") {
+    const scale = Math.min(CARD_WIDTH / iw, CARD_HEIGHT / ih);
+    const dw = iw * scale;
+    const dh = ih * scale;
+    return {
+      x: (CARD_WIDTH - dw) / 2 + charOffsetX,
+      y: (CARD_HEIGHT - dh) / 2 + charOffsetY,
+      w: dw,
+      h: dh,
+    };
+  }
+  if (mode === "manual") {
+    const dw = iw * charZoom;
+    const dh = ih * charZoom;
+    return {
+      x: (CARD_WIDTH - dw) / 2 + charOffsetX,
+      y: (CARD_HEIGHT - dh) / 2 + charOffsetY,
+      w: dw,
+      h: dh,
+    };
+  }
+  return {
+    x: (CARD_WIDTH - iw) / 2 + charOffsetX,
+    y: (CARD_HEIGHT - ih) / 2 + charOffsetY,
+    w: iw,
+    h: ih,
+  };
+}
+
+function drawBackground(bgImg, mode) {
+  if (!bgImg) return;
+  const iw = bgImg.naturalWidth || bgImg.width;
+  const ih = bgImg.naturalHeight || bgImg.height;
+
+  if (mode === "cover") {
+    const scale = Math.max(CARD_WIDTH / iw, CARD_HEIGHT / ih);
+    const dw = iw * scale;
+    const dh = ih * scale;
+    ctx.drawImage(bgImg, (CARD_WIDTH - dw) / 2, (CARD_HEIGHT - dh) / 2, dw, dh);
+  } else {
+    ctx.drawImage(bgImg, 0, 0, CARD_WIDTH, CARD_HEIGHT);
+  }
+}
+
+function drawOutlinedText(text, x, y, options = {}) {
+  const {
+    fill = "#ffffff",
+    stroke = "#000000",
+    lineWidth = 8,
+    shadowBlur = 10,
+    shadowColor = "rgba(0, 0, 0, 0.85)",
+  } = options;
+
+  ctx.save();
+  ctx.lineJoin = "round";
+  ctx.miterLimit = 2;
+  ctx.shadowColor = shadowColor;
+  ctx.shadowBlur = shadowBlur;
+  ctx.shadowOffsetX = 0;
+  ctx.shadowOffsetY = 3;
+  ctx.strokeStyle = stroke;
+  ctx.lineWidth = lineWidth;
+  ctx.strokeText(text, x, y);
+  ctx.shadowColor = "transparent";
+  ctx.fillStyle = fill;
+  ctx.fillText(text, x, y);
+  ctx.restore();
+}
+
+function drawCardName(name, orbX) {
+  const text = (name || "").trim();
+  if (!text) return;
+
+  const startX = 84;
+  const baselineY = 166;
+  const maxWidth = orbX - 24 - startX;
+
+  ctx.save();
+  ctx.font = '120px "MatrixSmallCaps", serif';
+  ctx.textBaseline = "alphabetic";
+  ctx.textAlign = "left";
+
+  const measured = ctx.measureText(text).width;
+  const scaleX = measured > maxWidth && measured > 0 ? maxWidth / measured : 1;
+
+  ctx.translate(startX, baselineY);
+  ctx.scale(scaleX, 1);
+  drawOutlinedText(text, 0, 0, {
+    fill: "#000000",
+    stroke: "#ffffff",
+    lineWidth: 10,
+    shadowBlur: 12,
+    shadowColor: "rgba(255, 255, 255, 0.9)",
+  });
+  ctx.restore();
+}
+
+function drawStars(img, count, alignRight) {
+  if (!img || count <= 0) return;
+  const clamped = Math.max(1, Math.min(12, count));
+  const leftEdge = 96;
+  const rightEdge = 1112;
+  const size = 68;
+  const gap = (rightEdge - leftEdge - 12 * size) / 11;
+
+  if (alignRight) {
+    const startX = rightEdge - clamped * size - (clamped - 1) * gap;
+    for (let i = 0; i < clamped; i++) {
+      ctx.drawImage(img, startX + i * (size + gap), 210, size, size);
+    }
+  } else {
+    const startX = leftEdge;
+    for (let i = 0; i < clamped; i++) {
+      ctx.drawImage(img, startX + i * (size + gap), 210, size, size);
+    }
+  }
+}
+
+function buildSpeciesText(preset) {
+  const parts = [typeMonsterSelect.value];
+  if (preset.showExtraInput && extraSelect.value) {
+    parts.push(extraSelect.value);
+  } else if (preset.speciesExtra) {
+    parts.push(preset.speciesExtra);
+  }
+  if (!preset.hideTuner && tunerCb.checked) {
+    parts.push("Tuner");
+  }
+  if (preset.speciesEffect) {
+    parts.push(preset.speciesEffect);
+  } else if (preset.showEffectCb && effectCb.checked) {
+    parts.push("Effect");
+  }
+  return `[${parts.join(" / ")}]`;
+}
+
+function wrapLines(text, maxWidth) {
+  const paragraphs = text.split("\n");
+  const lines = [];
+
+  for (const para of paragraphs) {
+    const words = para.split(/\s+/).filter(Boolean);
+    if (words.length === 0) {
+      lines.push("");
+      continue;
+    }
+
+    let current = words[0];
+    for (let i = 1; i < words.length; i++) {
+      const candidate = current + " " + words[i];
+      if (ctx.measureText(candidate).width <= maxWidth) {
+        current = candidate;
+      } else {
+        lines.push(current);
+        current = words[i];
+      }
+    }
+    lines.push(current);
+  }
+  return lines;
+}
+
+function drawMonsterTextBoxContent(preset, linkCount) {
+  const boxX = 94;
+  const maxWidth = 1012;
+
+  // 1. Spesies (56px MatrixSmallCaps)
+  const speciesText = buildSpeciesText(preset);
+  ctx.save();
+  ctx.font = '56px "MatrixSmallCaps", serif';
+  ctx.fillStyle = "#111111";
+  ctx.textBaseline = "top";
+  ctx.textAlign = "left";
+  ctx.shadowColor = "rgba(255, 255, 255, 0.9)";
+  ctx.shadowBlur = 4;
+  ctx.fillText(speciesText, boxX, 1316);
+  ctx.restore();
+
+  // 2. Deskripsi Effect (36px, auto-shrink)
+  const descText = (cardDescInput.value || "").trim();
+  if (descText) {
+    const descY = 1380;
+    const maxDescHeight = 200;
+    let fontSize = 36;
+    let lines = [];
+    let lineHeight = fontSize * 1.22;
+
+    while (fontSize >= 18) {
+      ctx.font = `${fontSize}px "${preset.descFont}", serif`;
+      lineHeight = fontSize * 1.22;
+      lines = wrapLines(descText, maxWidth);
+      if (lines.length * lineHeight <= maxDescHeight) break;
+      fontSize -= 2;
+    }
+
+    ctx.save();
+    ctx.font = `${fontSize}px "${preset.descFont}", serif`;
+    ctx.fillStyle = "#111111";
+    ctx.textBaseline = "top";
+    ctx.textAlign = "left";
+    ctx.shadowColor = "rgba(255, 255, 255, 0.9)";
+    ctx.shadowBlur = 6;
+    lines.forEach((line, idx) => {
+      const y = descY + idx * lineHeight;
+      if (y + lineHeight <= descY + maxDescHeight + 4) {
+        ctx.fillText(line, boxX, y);
+      }
+    });
+    ctx.restore();
+  }
+
+  // 3. Battle Stats (align kanan di bawah garis text-box-lined.png)
+  const atkVal = (atkInput.value || "0").trim();
+  const defVal = (defInput.value || "0").trim();
+  const statsY = 1602;
+  const rightX = 1106;
+
+  ctx.save();
+  ctx.fillStyle = "#111111";
+  ctx.textBaseline = "top";
+  ctx.shadowColor = "rgba(255, 255, 255, 0.9)";
+  ctx.shadowBlur = 4;
+
+  if (preset.showLink) {
+    const linkText = `LINK-${linkCount}`;
+    ctx.font = '38px "Popstar", sans-serif';
+    const linkW = ctx.measureText(linkText).width;
+    ctx.textAlign = "right";
+    ctx.fillText(linkText, rightX, statsY+4);
+
+    ctx.font = '52px "MatrixSmallCaps", serif';
+    ctx.fillText(`ATK/ ${atkVal}`, rightX - linkW - 24, statsY);
+  } else {
+    ctx.font = '52px "MatrixSmallCaps", serif';
+    ctx.textAlign = "right";
+    ctx.fillText(`ATK/ ${atkVal}  DEF/ ${defVal}`, rightX, statsY);
+  }
+  ctx.restore();
+}
+
+async function renderCard() {
+  const preset = MONSTER_PRESETS[presetSelect.value] || MONSTER_PRESETS.normal;
+  const bgSrc = customBgUrl || "sample-bg2.png";
+  const charSrc = customCharUrl || "harpie-lady-tr.png";
+
+  charZoomGroup.classList.toggle("hidden", charModeSelect.value !== "manual");
+  charZoomLevel.value = String(Math.round(charZoom * 100));
+
+  const activeArrows = Array.from(linkArrowCbs)
+    .filter((cb) => cb.checked)
+    .map((cb) => cb.value);
+
+  try {
+    const [bgImg, frameImg, charImg, orbImg, textBoxImg, levelImg, rankImg, ...arrowImgs] =
+      await Promise.all([
+        loadImage(bgSrc),
+        loadImage(preset.frame),
+        loadImage(charSrc),
+        loadImage(orbSelect.value),
+        loadImage("gambar/text-box-lined.png"),
+        preset.showLevel ? loadImage("gambar/level.png") : Promise.resolve(null),
+        preset.showRank ? loadImage("gambar/rank.png") : Promise.resolve(null),
+        ...(preset.showLink
+          ? activeArrows.map((key) => loadImage(LINK_ARROW_POSITIONS[key].src))
+          : []),
+      ]);
+
+    const charRect = toggleCharacter.checked
+      ? getCharacterRect(charImg, charModeSelect.value)
+      : null;
+    const uncrop = charCropSelect.value === "uncrop" && charRect;
+
+    const minX = uncrop ? Math.min(0, charRect.x) : 0;
+    const minY = uncrop ? Math.min(0, charRect.y) : 0;
+    const maxX = uncrop ? Math.max(CARD_WIDTH, charRect.x + charRect.w) : CARD_WIDTH;
+    const maxY = uncrop ? Math.max(CARD_HEIGHT, charRect.y + charRect.h) : CARD_HEIGHT;
+
+    const outW = Math.ceil(maxX - minX);
+    const outH = Math.ceil(maxY - minY);
+
+    if (canvas.width !== outW || canvas.height !== outH) {
+      canvas.width = outW;
+      canvas.height = outH;
+    }
+
+    ctx.clearRect(0, 0, outW, outH);
+    ctx.save();
+    ctx.translate(-minX, -minY);
+
+    // 1. Background
+    drawBackground(bgImg, bgModeSelect.value);
+
+    // 2. Frame
+    if (frameImg) {
+      ctx.drawImage(frameImg, 0, 0, CARD_WIDTH, CARD_HEIGHT);
+    }
+
+    // 3. Character
+    if (charImg && charRect) {
+      ctx.drawImage(charImg, charRect.x, charRect.y, charRect.w, charRect.h);
+    }
+
+    // 4 & 5. Descriptor & Deskripsi
+    if (toggleDescriptor.checked) {
+      const orbX = 1004;
+      const orbY = 78;
+      if (orbImg) {
+        ctx.drawImage(orbImg, orbX, orbY, 112, 112);
+      }
+      drawCardName(cardNameInput.value, orbX);
+
+      if (preset.showLevel) {
+        drawStars(levelImg, parseInt(levelInput.value, 10) || 4, true);
+      } else if (preset.showRank) {
+        drawStars(rankImg, parseInt(rankInput.value, 10) || 4, false);
+      } else if (preset.showLink) {
+        activeArrows.forEach((key, idx) => {
+          const pos = LINK_ARROW_POSITIONS[key];
+          const img = arrowImgs[idx];
+          if (img && pos) {
+            ctx.drawImage(img, pos.x, pos.y, pos.w, pos.h);
+          }
+        });
+      }
+
+      if (textBoxImg) {
+        ctx.drawImage(textBoxImg, 58, 1286, 1084, 384);
+      }
+      drawMonsterTextBoxContent(preset, activeArrows.length);
+    }
+
+    ctx.restore();
+  } catch (err) {
+    console.error("Gagal merender kartu monster:", err);
+  }
+}
+
+bgUpload.addEventListener("change", async (e) => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  customBgUrl = await readFileAsDataUrl(file);
+  renderCard();
+});
+
+bgReset.addEventListener("click", () => {
+  customBgUrl = null;
+  bgUpload.value = "";
+  renderCard();
+});
+
+charUpload.addEventListener("change", async (e) => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  customCharUrl = await readFileAsDataUrl(file);
+  renderCard();
+});
+
+charReset.addEventListener("click", () => {
+  customCharUrl = null;
+  charUpload.value = "";
+  charOffsetX = 0;
+  charOffsetY = 0;
+  charZoom = 1;
+  renderCard();
+});
+
+charPosReset.addEventListener("click", () => {
+  charOffsetX = 0;
+  charOffsetY = 0;
+  renderCard();
+});
+
+posButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    charOffsetX += Number(btn.dataset.dx || 0);
+    charOffsetY += Number(btn.dataset.dy || 0);
+    renderCard();
+  });
+});
+
+function applyCharZoom(factor) {
+  charZoom = Math.min(10, Math.max(0.1, charZoom * factor));
+  renderCard();
+}
+
+charZoomIn.addEventListener("click", () => applyCharZoom(1.25));
+charZoomOut.addEventListener("click", () => applyCharZoom(1 / 1.25));
+
+charZoomLevel.addEventListener("change", () => {
+  const pct = parseFloat(charZoomLevel.value);
+  if (Number.isNaN(pct)) {
+    charZoomLevel.value = String(Math.round(charZoom * 100));
+    return;
+  }
+  charZoom = Math.min(10, Math.max(0.1, pct / 100));
+  renderCard();
+});
+
+canvas.addEventListener("pointerdown", (e) => {
+  isDraggingChar = true;
+  dragStartX = e.clientX;
+  dragStartY = e.clientY;
+  dragInitialOffsetX = charOffsetX;
+  dragInitialOffsetY = charOffsetY;
+  canvas.setPointerCapture(e.pointerId);
+});
+
+canvas.addEventListener("pointermove", (e) => {
+  if (!isDraggingChar) return;
+  const rect = canvas.getBoundingClientRect();
+  const scaleX = canvas.width / rect.width;
+  const scaleY = canvas.height / rect.height;
+  charOffsetX = dragInitialOffsetX + (e.clientX - dragStartX) * scaleX;
+  charOffsetY = dragInitialOffsetY + (e.clientY - dragStartY) * scaleY;
+  renderCard();
+});
+
+function stopDraggingChar(e) {
+  if (!isDraggingChar) return;
+  isDraggingChar = false;
+  if (canvas.hasPointerCapture(e.pointerId)) {
+    canvas.releasePointerCapture(e.pointerId);
+  }
+}
+
+canvas.addEventListener("pointerup", stopDraggingChar);
+canvas.addEventListener("pointercancel", stopDraggingChar);
+
+presetSelect.addEventListener("change", () => {
+  syncPresetUI();
+  renderCard();
+});
+
+[
+  toggleDescriptor,
+  toggleCharacter,
+  orbSelect,
+  typeMonsterSelect,
+  extraSelect,
+  tunerCb,
+  effectCb,
+  charModeSelect,
+  charCropSelect,
+  bgModeSelect,
+].forEach((el) => el.addEventListener("change", renderCard));
+
+[cardNameInput, levelInput, rankInput, atkInput, defInput, cardDescInput].forEach(
+  (el) => el.addEventListener("input", renderCard)
+);
+
+linkArrowCbs.forEach((cb) => cb.addEventListener("change", renderCard));
+
+generateBtn.addEventListener("click", () => {
+  const rawName = (cardNameInput.value || "overframe-monster")
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+  const link = document.createElement("a");
+  link.download = `${rawName || "overframe-monster"}.png`;
+  link.href = canvas.toDataURL("image/png");
+  link.click();
+});
+
+syncPresetUI();
+renderCard();
+
+Promise.allSettled([
+  document.fonts.load('120px "MatrixSmallCaps"'),
+  document.fonts.load('36px "ITCStoneSerif"'),
+  document.fonts.load('36px "StoneSerifMedium"'),
+  document.fonts.load('47px "Popstar"'),
+  document.fonts.ready,
+]).then(() => {
+  renderCard();
+});

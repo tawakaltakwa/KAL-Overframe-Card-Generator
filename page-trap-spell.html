@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yu-Gi-Oh! Over-Frame Card Generator</title>
+  <link rel="stylesheet" href="style.css?v=2" />
+</head>
+<body class="app-page">
+  <div class="app-layout">
+    <aside class="controls-panel">
+      <header class="panel-header">
+        <a href="index.html" class="back-link">&larr; Main Menu</a>
+        <h1>Over-Frame Generator</h1>
+        <p>Spell &amp; Trap Card Maker (1200 &times; 1750)</p>
+      </header>
+
+      <form id="card-form" class="controls-form" onsubmit="return false;">
+        <div class="form-group">
+          <label for="preset-select">Preset Kartu</label>
+          <select id="preset-select">
+            <option value="normal-spell" selected>1. Normal Spell Card</option>
+            <option value="ritual-spell">2. Ritual Spell Card</option>
+            <option value="equip-spell">3. Equip Spell Card</option>
+            <option value="continuous-spell">4. Continuous Spell Card</option>
+            <option value="quickplay-spell">5. Quick-play Spell Card</option>
+            <option value="field-spell">6. Field Spell Card</option>
+            <option value="normal-trap">7. Normal Trap Card</option>
+            <option value="continuous-trap">8. Continuous Trap Card</option>
+            <option value="counter-trap">9. Counter Trap Card</option>
+          </select>
+        </div>
+
+        <div class="form-group checkbox-group">
+          <label class="checkbox-label" for="toggle-descriptor">
+            <input type="checkbox" id="toggle-descriptor" checked />
+            <span>Tampilkan Layer Descriptor</span>
+          </label>
+        </div>
+
+        <div class="form-group">
+          <label for="card-name">Nama Kartu</label>
+          <input
+            type="text"
+            id="card-name"
+            value="Harpie's Feather Duster"
+            placeholder="Masukkan nama kartu..."
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="card-desc">Deskripsi / Efek Kartu</label>
+          <textarea
+            id="card-desc"
+            rows="4"
+            placeholder="Masukkan efek kartu..."
+          >Destroy all Spells and Traps your opponent controls.</textarea>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="form-group">
+          <label for="bg-upload">Background</label>
+          <div class="file-row">
+            <input type="file" id="bg-upload" accept="image/*" />
+            <button type="button" id="bg-reset" class="btn-secondary">Reset</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="bg-mode">Mode Background</label>
+          <select id="bg-mode">
+            <option value="stretch" selected>Stretch penuh (1200 &times; 1750)</option>
+            <option value="cover">Paskan lebar/tinggi, lebihnya di-crop</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="char-upload">Character</label>
+          <label class="checkbox-label" for="toggle-character">
+            <input type="checkbox" id="toggle-character" checked />
+            <span>Tampilkan Character</span>
+          </label>
+          <div class="file-row">
+            <input type="file" id="char-upload" accept="image/*" />
+            <button type="button" id="char-reset" class="btn-secondary">Reset</button>
+          </div>
+          <p class="helper-text">
+            Posisi karakter dapat diatur dengan drag mouse langsung pada preview, atau menggunakan tombol panah di bawah.
+          </p>
+          <div class="pos-controls">
+            <button type="button" class="btn-secondary pos-btn" data-dx="0" data-dy="-20" title="Geser Atas">&#9650;</button>
+            <div class="pos-row">
+              <button type="button" class="btn-secondary pos-btn" data-dx="-20" data-dy="0" title="Geser Kiri">&#9664;</button>
+              <button type="button" id="char-pos-reset" class="btn-secondary pos-reset-btn" title="Reset Posisi">Center</button>
+              <button type="button" class="btn-secondary pos-btn" data-dx="20" data-dy="0" title="Geser Kanan">&#9654;</button>
+            </div>
+            <button type="button" class="btn-secondary pos-btn" data-dx="0" data-dy="20" title="Geser Bawah">&#9660;</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="char-mode">Ukuran / Mode Character</label>
+          <select id="char-mode">
+            <option value="original" selected>Seadanya (ukuran asli, crop jika berlebih)</option>
+            <option value="fit">Paskan tanpa stretch (proporsional)</option>
+            <option value="stretch">Stretch penuh (1200 &times; 1750)</option>
+            <option value="manual">Manual Zoom</option>
+          </select>
+        </div>
+
+        <div class="form-group hidden" id="char-zoom-group">
+          <label>Zoom Manual</label>
+          <div class="zoom-controls">
+            <button type="button" id="char-zoom-out" class="btn-secondary zoom-btn" title="Zoom Out">&#8722;</button>
+            <div class="zoom-level-wrap">
+              <input type="number" id="char-zoom-level" class="zoom-level-input" min="10" max="1000" step="1"
+                value="100" />
+              <span>%</span>
+            </div>
+            <button type="button" id="char-zoom-in" class="btn-secondary zoom-btn" title="Zoom In">+</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="char-crop">Batas Kanvas Character</label>
+          <select id="char-crop">
+            <option value="crop" selected>Crop sesuai ukuran kartu (1200 &times; 1750)</option>
+            <option value="uncrop">Tanpa crop (lebihan karakter ikut tercetak)</option>
+          </select>
+        </div>
+
+        <div class="actions">
+          <button type="button" id="generate-btn" class="btn-primary">
+            Generate &amp; Download PNG
+          </button>
+        </div>
+      </form>
+    </aside>
+
+    <main class="preview-panel">
+      <div class="preview-wrapper">
+        <canvas id="card-canvas" width="1200" height="1750"></canvas>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js?v=4"></script>
+</body>
+</html>
