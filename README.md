@@ -3,9 +3,9 @@
 Recomended use 2 image, 1 as background and 1 as foreground character with transparent background.
 If using 1 image, use it as background instead, then hide the character image.
 
-- Sample Result 1
+- Sample Result 1<br>
     <img src="sample-result/cyber-tech-alligator-desc.png" height="400">
-- Sample Result 2 without crop character
+- Sample Result 2 without crop character<br>
     <img src="sample-result/cyber-tech-alligator-desc-o.png" height="400">
 
 <br>
