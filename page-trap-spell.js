@@ -124,6 +124,17 @@ function getCharacterRect(img, mode) {
   if (mode === "stretch") {
     return { x: charOffsetX, y: charOffsetY, w: CARD_WIDTH, h: CARD_HEIGHT };
   }
+  if (mode === "cover") {
+    const scale = Math.max(CARD_WIDTH / iw, CARD_HEIGHT / ih);
+    const dw = iw * scale;
+    const dh = ih * scale;
+    return {
+      x: (CARD_WIDTH - dw) / 2 + charOffsetX,
+      y: (CARD_HEIGHT - dh) / 2 + charOffsetY,
+      w: dw,
+      h: dh,
+    };
+  }
   if (mode === "fit") {
     const scale = Math.min(CARD_WIDTH / iw, CARD_HEIGHT / ih);
     const dw = iw * scale;
