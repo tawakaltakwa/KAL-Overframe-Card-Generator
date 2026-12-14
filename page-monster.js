@@ -85,6 +85,7 @@ const MONSTER_PRESETS = {
     showEffectCb: true,
     hideTuner: true,
     showDef: true,
+    showXyzNameFormat: true,
     descFont: "ITCStoneSerif",
   },
   link: {
@@ -119,6 +120,10 @@ const ctx = canvas.getContext("2d");
 const presetSelect = document.getElementById("preset-select");
 const toggleDescriptor = document.getElementById("toggle-descriptor");
 const toggleCharacter = document.getElementById("toggle-character");
+const xyzNameFormatGroup = document.getElementById("xyz-name-format-group");
+const xyzNameFormatSelect = document.getElementById("xyz-name-format");
+const xyzNumberGroup = document.getElementById("xyz-number-group");
+const xyzNumberInput = document.getElementById("xyz-number-input");
 const cardNameInput = document.getElementById("card-name");
 const orbSelect = document.getElementById("orb-select");
 const levelGroup = document.getElementById("level-group");
@@ -192,6 +197,11 @@ function readFileAsDataUrl(file) {
 
 function syncPresetUI() {
   const preset = MONSTER_PRESETS[presetSelect.value] || MONSTER_PRESETS.normal;
+  const showXyzFormat = Boolean(preset.showXyzNameFormat);
+  const isXyzNumber = showXyzFormat && xyzNameFormatSelect.value === "number";
+
+  xyzNameFormatGroup.classList.toggle("hidden", !showXyzFormat);
+  xyzNumberGroup.classList.toggle("hidden", !isXyzNumber);
   levelGroup.classList.toggle("hidden", !preset.showLevel);
   rankGroup.classList.toggle("hidden", !preset.showRank);
   linkGroup.classList.toggle("hidden", !preset.showLink);
@@ -280,29 +290,67 @@ function drawOutlinedText(text, x, y, options = {}) {
 
 function drawCardName(name, orbX) {
   const text = (name || "").trim();
-  if (!text) return;
+  const isXyzNumber =
+    presetSelect.value === "xyz" && xyzNameFormatSelect.value === "number";
+
+  if (!isXyzNumber && !text) return;
 
   const startX = 84;
   const baselineY = 166;
   const maxWidth = orbX - 24 - startX;
-
-  ctx.save();
-  ctx.font = '120px "MatrixSmallCaps", serif';
-  ctx.textBaseline = "alphabetic";
-  ctx.textAlign = "left";
-
-  const measured = ctx.measureText(text).width;
-  const scaleX = measured > maxWidth && measured > 0 ? maxWidth / measured : 1;
-
-  ctx.translate(startX, baselineY);
-  ctx.scale(scaleX, 1);
-  drawOutlinedText(text, 0, 0, {
+  const nameStyle = {
     fill: "#000000",
     stroke: "#ffffff",
     lineWidth: 10,
     shadowBlur: 12,
     shadowColor: "rgba(255, 255, 255, 0.9)",
-  });
+  };
+
+  ctx.save();
+  ctx.textBaseline = "alphabetic";
+  ctx.textAlign = "left";
+
+  if (isXyzNumber) {
+    const prefix = "Number ";
+    const noText = (xyzNumberInput.value || "").trim();
+    const suffix = `: ${text}`;
+    const genericFont = '120px "MatrixSmallCaps", serif';
+    const numberFont = '120px "YugiohNumbers", "MatrixSmallCaps", serif';
+
+    const segments = [
+      { str: prefix, font: genericFont, offsetY: 0 },
+      { str: noText, font: numberFont, offsetY: 6 },
+      { str: suffix, font: genericFont, offsetY: 0 },
+    ].filter((seg) => seg.str.length > 0);
+
+    let totalWidth = 0;
+    segments.forEach((seg) => {
+      ctx.font = seg.font;
+      seg.width = ctx.measureText(seg.str).width;
+      totalWidth += seg.width;
+    });
+
+    const scaleX = totalWidth > maxWidth && totalWidth > 0 ? maxWidth / totalWidth : 1;
+
+    ctx.translate(startX, baselineY);
+    ctx.scale(scaleX, 1);
+
+    let cursorX = 0;
+    segments.forEach((seg) => {
+      ctx.font = seg.font;
+      drawOutlinedText(seg.str, cursorX, seg.offsetY, nameStyle);
+      cursorX += seg.width;
+    });
+  } else {
+    ctx.font = '120px "MatrixSmallCaps", serif';
+    const measured = ctx.measureText(text).width;
+    const scaleX = measured > maxWidth && measured > 0 ? maxWidth / measured : 1;
+
+    ctx.translate(startX, baselineY);
+    ctx.scale(scaleX, 1);
+    drawOutlinedText(text, 0, 0, nameStyle);
+  }
+
   ctx.restore();
 }
 
@@ -437,7 +485,7 @@ function drawMonsterTextBoxContent(preset, linkCount) {
     ctx.font = '38px "Popstar", sans-serif';
     const linkW = ctx.measureText(linkText).width;
     ctx.textAlign = "right";
-    ctx.fillText(linkText, rightX, statsY+4);
+    ctx.fillText(linkText, rightX, statsY + 4);
 
     ctx.font = '52px "MatrixSmallCaps", serif';
     ctx.fillText(`ATK/ ${atkVal}`, rightX - linkW - 24, statsY);
@@ -647,6 +695,11 @@ presetSelect.addEventListener("change", () => {
   renderCard();
 });
 
+xyzNameFormatSelect.addEventListener("change", () => {
+  syncPresetUI();
+  renderCard();
+});
+
 [
   toggleDescriptor,
   toggleCharacter,
@@ -660,7 +713,7 @@ presetSelect.addEventListener("change", () => {
   bgModeSelect,
 ].forEach((el) => el.addEventListener("change", renderCard));
 
-[cardNameInput, levelInput, rankInput, atkInput, defInput, cardDescInput].forEach(
+[cardNameInput, xyzNumberInput, levelInput, rankInput, atkInput, defInput, cardDescInput].forEach(
   (el) => el.addEventListener("input", renderCard)
 );
 
@@ -683,6 +736,7 @@ renderCard();
 
 Promise.allSettled([
   document.fonts.load('120px "MatrixSmallCaps"'),
+  document.fonts.load('120px "YugiohNumbers"'),
   document.fonts.load('36px "ITCStoneSerif"'),
   document.fonts.load('36px "StoneSerifMedium"'),
   document.fonts.load('47px "Popstar"'),
