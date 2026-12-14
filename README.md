@@ -14,3 +14,9 @@ If using 1 image, use it as background instead, then hide the character image.
 Try:
 
 [Overframe Card Generator](https://tawakaltakwa.github.io/KAL-Overframe-Card-Generator/)
+
+## Lain-lain
+
+font dan panduan    : [Card Maker Forum](https://www.cardmaker.net/forums/topic/308603-fonts-for-yu-gi-oh-card-making-with-multilingual-support/)<br>
+font Number         : [YGO Number Font](https://www.deviantart.com/alanmac95/art/Yugioh---Number's-Font-544970787)<br>
+font popstar        : [Popstar](https://www.ffonts.net/popstarregular.font.download)
