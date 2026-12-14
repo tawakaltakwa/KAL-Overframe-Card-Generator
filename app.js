@@ -216,7 +216,7 @@ function drawCardName(name, orbX) {
 }
 
 function drawCardType(typeText, iconImg) {
-  const rightX = 1112;
+  const rightX = 1077;
   const baselineY = 266;
 
   ctx.save();
