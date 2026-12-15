@@ -299,6 +299,29 @@ function wrapLines(text, maxWidth) {
   return lines;
 }
 
+function drawJustifiedLines(lines, x, y, maxWidth, lineHeight, bottomLimit) {
+  lines.forEach((line, idx) => {
+    const lineY = y + idx * lineHeight;
+    if (lineY + lineHeight > bottomLimit) return;
+
+    const words = line.split(/\s+/).filter(Boolean);
+    const isLastOfParagraph = idx === lines.length - 1 || lines[idx + 1] === "";
+    if (words.length < 2 || isLastOfParagraph) {
+      ctx.fillText(line, x, lineY);
+      return;
+    }
+
+    const widths = words.map((w) => ctx.measureText(w).width);
+    const wordsWidth = widths.reduce((a, b) => a + b, 0);
+    const gap = (maxWidth - wordsWidth) / (words.length - 1);
+    let cursorX = x;
+    words.forEach((w, i) => {
+      ctx.fillText(w, cursorX, lineY);
+      cursorX += widths[i] + gap;
+    });
+  });
+}
+
 function drawDescription(descText) {
   const text = (descText || "").trim();
   if (!text) return;
@@ -332,12 +355,7 @@ function drawDescription(descText) {
   ctx.shadowOffsetX = 0;
   ctx.shadowOffsetY = 0;
 
-  lines.forEach((line, idx) => {
-    const y = boxY + idx * lineHeight;
-    if (y + lineHeight <= boxY + maxHeight + 4) {
-      ctx.fillText(line, boxX, y);
-    }
-  });
+  drawJustifiedLines(lines, boxX, boxY, maxWidth, lineHeight, boxY + maxHeight + 4);
   ctx.restore();
 }
 

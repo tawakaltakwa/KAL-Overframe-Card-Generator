@@ -430,6 +430,29 @@ function wrapLines(text, maxWidth) {
   return lines;
 }
 
+function drawJustifiedLines(lines, x, y, maxWidth, lineHeight, bottomLimit) {
+  lines.forEach((line, idx) => {
+    const lineY = y + idx * lineHeight;
+    if (lineY + lineHeight > bottomLimit) return;
+
+    const words = line.split(/\s+/).filter(Boolean);
+    const isLastOfParagraph = idx === lines.length - 1 || lines[idx + 1] === "";
+    if (words.length < 2 || isLastOfParagraph) {
+      ctx.fillText(line, x, lineY);
+      return;
+    }
+
+    const widths = words.map((w) => ctx.measureText(w).width);
+    const wordsWidth = widths.reduce((a, b) => a + b, 0);
+    const gap = (maxWidth - wordsWidth) / (words.length - 1);
+    let cursorX = x;
+    words.forEach((w, i) => {
+      ctx.fillText(w, cursorX, lineY);
+      cursorX += widths[i] + gap;
+    });
+  });
+}
+
 function drawMonsterTextBoxContent(preset, linkCount) {
   const boxX = 94;
   const maxWidth = 1012;
@@ -470,12 +493,7 @@ function drawMonsterTextBoxContent(preset, linkCount) {
     ctx.textAlign = "left";
     ctx.shadowColor = "rgba(255, 255, 255, 0.9)";
     ctx.shadowBlur = 6;
-    lines.forEach((line, idx) => {
-      const y = descY + idx * lineHeight;
-      if (y + lineHeight <= descY + maxDescHeight + 4) {
-        ctx.fillText(line, boxX, y);
-      }
-    });
+    drawJustifiedLines(lines, boxX, descY, maxWidth, lineHeight, descY + maxDescHeight + 4);
     ctx.restore();
   }
 
