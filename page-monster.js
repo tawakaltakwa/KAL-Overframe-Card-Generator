@@ -29,7 +29,7 @@ const MONSTER_PRESETS = {
   token: {
     frame: "gambar/fr-m-token-half.png",
     speciesEffect: "",
-    speciesExtra: "",
+    speciesExtra: "Token",
     showLevel: true,
     showRank: false,
     showLink: false,
