@@ -73,6 +73,9 @@ const charUpload = document.getElementById("char-upload");
 const charReset = document.getElementById("char-reset");
 const charModeSelect = document.getElementById("char-mode");
 const charCropSelect = document.getElementById("char-crop");
+const toggleCharShadow = document.getElementById("toggle-char-shadow");
+const charShadowGroup = document.getElementById("char-shadow-group");
+const charShadowColor = document.getElementById("char-shadow-color");
 const charZoomGroup = document.getElementById("char-zoom-group");
 const charZoomLevel = document.getElementById("char-zoom-level");
 const charZoomIn = document.getElementById("char-zoom-in");
@@ -366,6 +369,7 @@ async function renderCard() {
 
   charZoomGroup.classList.toggle("hidden", charModeSelect.value !== "manual");
   charZoomLevel.value = String(Math.round(charZoom * 100));
+  charShadowGroup.classList.toggle("hidden", !toggleCharShadow.checked);
 
   try {
     const [bgImg, frameImg, charImg, orbImg, textBoxImg, iconImg] =
@@ -410,7 +414,17 @@ async function renderCard() {
 
     // 3. Character
     if (charImg && charRect) {
-      ctx.drawImage(charImg, charRect.x, charRect.y, charRect.w, charRect.h);
+      if (toggleCharShadow.checked) {
+        ctx.save();
+        ctx.shadowColor = charShadowColor.value;
+        ctx.shadowBlur = 50;
+        ctx.shadowOffsetX = 0;
+        ctx.shadowOffsetY = 0;
+        ctx.drawImage(charImg, charRect.x, charRect.y, charRect.w, charRect.h);
+        ctx.restore();
+      } else {
+        ctx.drawImage(charImg, charRect.x, charRect.y, charRect.w, charRect.h);
+      }
     }
 
     // 4. Descriptor (Orb, Nama Kartu, Type) & 5. Text Box & Deskripsi
@@ -534,6 +548,8 @@ cardDescInput.addEventListener("input", renderCard);
 charModeSelect.addEventListener("change", renderCard);
 charCropSelect.addEventListener("change", renderCard);
 bgModeSelect.addEventListener("change", renderCard);
+toggleCharShadow.addEventListener("change", renderCard);
+charShadowColor.addEventListener("input", renderCard);
 
 generateBtn.addEventListener("click", () => {
   const rawName = (cardNameInput.value || "overframe-card")

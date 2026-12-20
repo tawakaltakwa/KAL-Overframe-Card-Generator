@@ -152,6 +152,9 @@ const charUpload = document.getElementById("char-upload");
 const charReset = document.getElementById("char-reset");
 const charModeSelect = document.getElementById("char-mode");
 const charCropSelect = document.getElementById("char-crop");
+const toggleCharShadow = document.getElementById("toggle-char-shadow");
+const charShadowGroup = document.getElementById("char-shadow-group");
+const charShadowColor = document.getElementById("char-shadow-color");
 const charZoomGroup = document.getElementById("char-zoom-group");
 const charZoomLevel = document.getElementById("char-zoom-level");
 const charZoomIn = document.getElementById("char-zoom-in");
@@ -500,7 +503,7 @@ function drawMonsterTextBoxContent(preset, linkCount) {
   // 3. Battle Stats (align kanan di bawah garis text-box-lined.png)
   const atkVal = (atkInput.value || "0").trim();
   const defVal = (defInput.value || "0").trim();
-  const statsY = 1602;
+  const statsY = 1598;
   const rightX = 1106;
 
   ctx.save();
@@ -511,15 +514,15 @@ function drawMonsterTextBoxContent(preset, linkCount) {
 
   if (preset.showLink) {
     const linkText = `LINK-${linkCount}`;
-    ctx.font = '38px "Popstar", sans-serif';
+    ctx.font = '42px "Popstar", sans-serif';
     const linkW = ctx.measureText(linkText).width;
     ctx.textAlign = "right";
-    ctx.fillText(linkText, rightX, statsY + 4);
+    ctx.fillText(linkText, rightX, statsY + 5);
 
-    ctx.font = '52px "MatrixSmallCaps", serif';
+    ctx.font = '58px "MatrixSmallCaps", serif';
     ctx.fillText(`ATK/ ${atkVal}`, rightX - linkW - 24, statsY);
   } else {
-    ctx.font = '52px "MatrixSmallCaps", serif';
+    ctx.font = '58px "MatrixSmallCaps", serif';
     ctx.textAlign = "right";
     ctx.fillText(`ATK/ ${atkVal}  DEF/ ${defVal}`, rightX, statsY);
   }
@@ -533,6 +536,7 @@ async function renderCard() {
 
   charZoomGroup.classList.toggle("hidden", charModeSelect.value !== "manual");
   charZoomLevel.value = String(Math.round(charZoom * 100));
+  charShadowGroup.classList.toggle("hidden", !toggleCharShadow.checked);
 
   const activeArrows = Array.from(linkArrowCbs)
     .filter((cb) => cb.checked)
@@ -588,7 +592,17 @@ async function renderCard() {
 
     // 3. Character
     if (charImg && charRect) {
-      ctx.drawImage(charImg, charRect.x, charRect.y, charRect.w, charRect.h);
+      if (toggleCharShadow.checked) {
+        ctx.save();
+        ctx.shadowColor = charShadowColor.value;
+        ctx.shadowBlur = 50;
+        ctx.shadowOffsetX = 0;
+        ctx.shadowOffsetY = 0;
+        ctx.drawImage(charImg, charRect.x, charRect.y, charRect.w, charRect.h);
+        ctx.restore();
+      } else {
+        ctx.drawImage(charImg, charRect.x, charRect.y, charRect.w, charRect.h);
+      }
     }
 
     // 4 & 5. Descriptor & Deskripsi
@@ -740,7 +754,10 @@ xyzNameFormatSelect.addEventListener("change", () => {
   charModeSelect,
   charCropSelect,
   bgModeSelect,
+  toggleCharShadow,
 ].forEach((el) => el.addEventListener("change", renderCard));
+
+charShadowColor.addEventListener("input", renderCard);
 
 [cardNameInput, xyzNumberInput, levelInput, rankInput, atkInput, defInput, cardDescInput].forEach(
   (el) => el.addEventListener("input", renderCard)

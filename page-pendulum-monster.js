@@ -100,7 +100,7 @@ const TEXTBOX_LAYOUTS = {
     descY: 1380,
     descW: 1012,
     descH: 218,
-    statsY: 1602,
+    statsY: 1598,
     statsRightX: 1106,
   },
   pendulum2: {
@@ -123,7 +123,7 @@ const TEXTBOX_LAYOUTS = {
     descY: 1380,
     descW: 1012,
     descH: 218,
-    statsY: 1606,
+    statsY: 1598,
     statsRightX: 1106,
   },
   pendulum3: {
@@ -146,7 +146,7 @@ const TEXTBOX_LAYOUTS = {
     descY: 1430,
     descW: 1012,
     descH: 162,
-    statsY: 1606,
+    statsY: 1598,
     statsRightX: 1106,
   },
 };
@@ -203,6 +203,9 @@ const charUpload = document.getElementById("char-upload");
 const charReset = document.getElementById("char-reset");
 const charModeSelect = document.getElementById("char-mode");
 const charCropSelect = document.getElementById("char-crop");
+const toggleCharShadow = document.getElementById("toggle-char-shadow");
+const charShadowGroup = document.getElementById("char-shadow-group");
+const charShadowColor = document.getElementById("char-shadow-color");
 const charZoomGroup = document.getElementById("char-zoom-group");
 const charZoomLevel = document.getElementById("char-zoom-level");
 const charZoomIn = document.getElementById("char-zoom-in");
@@ -615,14 +618,14 @@ function drawPendulumTextBoxContent(preset, layout, scaleLeftImg, scaleRightImg,
 
   if (preset.showLink) {
     const linkText = `LINK-${linkCount}`;
-    ctx.font = '38px "Popstar", sans-serif';
+    ctx.font = '42px "Popstar", sans-serif';
     const linkW = ctx.measureText(linkText).width;
-    ctx.fillText(linkText, layout.statsRightX, layout.statsY + 4);
+    ctx.fillText(linkText, layout.statsRightX, layout.statsY + 5);
 
-    ctx.font = '52px "MatrixSmallCaps", serif';
+    ctx.font = '58px "MatrixSmallCaps", serif';
     ctx.fillText(`ATK/ ${atkVal}`, layout.statsRightX - linkW - 24, layout.statsY);
   } else {
-    ctx.font = '52px "MatrixSmallCaps", serif';
+    ctx.font = '58px "MatrixSmallCaps", serif';
     ctx.fillText(`ATK/ ${atkVal}  DEF/ ${defVal}`, layout.statsRightX, layout.statsY);
   }
   ctx.restore();
@@ -636,6 +639,7 @@ async function renderCard() {
 
   charZoomGroup.classList.toggle("hidden", charModeSelect.value !== "manual");
   charZoomLevel.value = String(Math.round(charZoom * 100));
+  charShadowGroup.classList.toggle("hidden", !toggleCharShadow.checked);
 
   const activeArrows = Array.from(linkArrowCbs)
     .filter((cb) => cb.checked)
@@ -703,7 +707,17 @@ async function renderCard() {
 
     // 3. Character
     if (charImg && charRect) {
-      ctx.drawImage(charImg, charRect.x, charRect.y, charRect.w, charRect.h);
+      if (toggleCharShadow.checked) {
+        ctx.save();
+        ctx.shadowColor = charShadowColor.value;
+        ctx.shadowBlur = 50;
+        ctx.shadowOffsetX = 0;
+        ctx.shadowOffsetY = 0;
+        ctx.drawImage(charImg, charRect.x, charRect.y, charRect.w, charRect.h);
+        ctx.restore();
+      } else {
+        ctx.drawImage(charImg, charRect.x, charRect.y, charRect.w, charRect.h);
+      }
     }
 
     // 4 & 5. Descriptor & Deskripsi
