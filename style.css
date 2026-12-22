@@ -68,7 +68,7 @@ body {
 
 .panel-header p {
   font-size: 0.85rem;
-  color: #8f98ad;
+  color: #ddd;
   margin-top: 4px;
 }
 
@@ -87,7 +87,7 @@ body {
 .form-group label {
   font-size: 0.85rem;
   font-weight: 600;
-  color: #c7cde0;
+  color: #ddd;
 }
 
 .checkbox-group {
@@ -143,7 +143,7 @@ textarea {
 input[type="file"] {
   flex: 1;
   font-size: 0.82rem;
-  color: #aeb6ca;
+  color: #ddd;
   background: #0f1117;
   border: 1px solid #2e3445;
   border-radius: 8px;
@@ -175,7 +175,7 @@ input[type="file"] {
 
 .btn-secondary {
   background: #262b38;
-  color: #d7dceb;
+  color: #ddd;
   border: 1px solid #363d4f;
   border-radius: 8px;
   padding: 7px 12px;
@@ -189,7 +189,7 @@ input[type="file"] {
 
 .helper-text {
   font-size: 0.78rem;
-  color: #8f98ad;
+  color: #ddd;
   line-height: 1.35;
 }
 
@@ -400,7 +400,7 @@ input[type="file"] {
 
 .menu-header p {
   margin-top: 8px;
-  color: #8f98ad;
+  color: #ddd;
 }
 
 .menu-grid {
@@ -456,6 +456,6 @@ input[type="file"] {
 
 .menu-card p {
   font-size: 0.88rem;
-  color: #9ca3af;
+  color: #ddd;
   line-height: 1.45;
 }
