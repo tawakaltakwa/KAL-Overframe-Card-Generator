@@ -267,6 +267,11 @@ function drawBackground(bgImg, mode) {
   const iw = bgImg.naturalWidth || bgImg.width;
   const ih = bgImg.naturalHeight || bgImg.height;
 
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(0, 0, CARD_WIDTH, CARD_HEIGHT);
+  ctx.clip();
+
   if (mode === "cover") {
     const scale = Math.max(CARD_WIDTH / iw, CARD_HEIGHT / ih);
     const dw = iw * scale;
@@ -275,6 +280,8 @@ function drawBackground(bgImg, mode) {
   } else {
     ctx.drawImage(bgImg, 0, 0, CARD_WIDTH, CARD_HEIGHT);
   }
+
+  ctx.restore();
 }
 
 function drawOutlinedText(text, x, y, options = {}) {
