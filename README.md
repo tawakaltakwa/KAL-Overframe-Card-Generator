@@ -10,6 +10,17 @@ Kunjungi : [KAL Overframe Card Generator](https://tawakaltakwa.github.io/KAL-Ove
 
 Persiapkan 2 gambar, 1 untuk background dan 1 untuk foreground character dengan latar transparan. Jika menggunakan 1 gambar, ditempatkan di background dan sembunyikan character.
 
+## Contoh Hasil
+
+1. Generic Full Frame & Character Fit/Crop: Frame mirip kartu aslinya.
+<img src="contoh-hasil/angling-dharma1.png" width=400>
+2. Simple Half Frame & Character Fit/Crop: Frame ini cocok kalau ingin latarnya juga terlihat lebih banyak.
+<img src="contoh-hasil/angling-dharma2.png" width=400>
+3. Generic Full Frame & Character tanpa Crop: Karakter tidak di crop, jadi seluruh karakter akan terlihat dan bisa lebih besar dari ukuran frame kartu.
+<img src="contoh-hasil/angling-dharma3.png" width=400>
+4. Simple Half Frame & Character tanpa Crop.
+<img src="contoh-hasil/angling-dharma4.png" width=400>
+
 ## Bagaimana Ini Dibuat?
 
 - Kebanyakan icon seperti <img src="gambar/anime/st-continuous.png" height="20"> dan sebagainya di ambil dari [Yu-Gi-Oh! Wiki Fandom](https://yugioh.fandom.com/wiki/Continuous_Spell_Card), ada yang langsung dipakai dan ada yang diedit dulu.
