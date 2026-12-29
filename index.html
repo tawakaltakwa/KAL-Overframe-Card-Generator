@@ -9,6 +9,10 @@
 </head>
 
 <body class="menu-body">
+  <div class="top-bar">
+    <a href="https://tawakaltakwa.github.io/" class="top-bar-link" target="_blank" rel="noopener noreferrer">← tawakaltakwa.github.io</a>
+    <span class="top-bar-clock" id="sunda-clock"></span>
+  </div>
   <main class="menu-container">
     <header class="menu-header">
       <h1>Yu-Gi-Oh! Overframe Card Generator</h1>
@@ -44,6 +48,42 @@
       </a>
     </section>
   </main>
+  <script>
+    function getWanciSunda(hour) {
+      if (hour >= 1 && hour < 3) return "Janari Leutik";
+      if (hour >= 3 && hour < 4) return "Janari Gedé";
+      if (hour >= 4 && hour < 5) return "Balebat";
+      if (hour >= 5 && hour < 6) return "Carangcang Tihang";
+      if (hour >= 6 && hour < 8) return "Haneut Moyan";
+      if (hour >= 8 && hour < 10) return "Rumangsang";
+      if (hour >= 10 && hour < 11) return "Pecat Sawed";
+      if (hour >= 11 && hour < 13) return "Tangangé";
+      if (hour >= 13 && hour < 14) return "Lingsir";
+      if (hour >= 14 && hour < 15) return "Kalangkang Satangtung";
+      if (hour >= 15 && hour < 16) return "Méngok";
+      if (hour >= 16 && hour < 17) return "Tunggang Gunung";
+      if (hour >= 17 && hour < 18) return "Sariak Layung";
+      if (hour >= 18 && hour < 19) return "Sareupna";
+      if (hour >= 19 && hour < 20) return "Harieum Beungeut";
+      if (hour >= 20 && hour < 22) return "Sareureuh Budak";
+      if (hour >= 22 || hour < 1) return "Tengah Peuting";
+      return "";
+    }
+
+    function updateSundaClock() {
+      const el = document.getElementById("sunda-clock");
+      if (!el) return;
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      const ss = String(now.getSeconds()).padStart(2, "0");
+      const wanci = getWanciSunda(now.getHours());
+      el.textContent = `${wanci} • ${hh}:${mm}:${ss}`;
+    }
+
+    updateSundaClock();
+    setInterval(updateSundaClock, 1000);
+  </script>
 </body>
 
 </html>
