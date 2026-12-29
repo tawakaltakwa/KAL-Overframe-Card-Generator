@@ -17,9 +17,9 @@ Persiapkan 2 gambar, 1 untuk background dan 1 untuk foreground character dengan 
 2. Simple Half Frame & Character Fit/Crop: Frame ini cocok kalau ingin latarnya juga terlihat lebih banyak.
 <img src="contoh-hasil/angling-dharma2.png" width=400>
 3. Generic Full Frame & Character tanpa Crop: Karakter tidak di crop, jadi seluruh karakter akan terlihat dan bisa lebih besar dari ukuran frame kartu.
-<img src="contoh-hasil/angling-dharma3.png" width=440>
+<img src="contoh-hasil/angling-dharma3.png" width=480>
 4. Simple Half Frame & Character tanpa Crop.
-<img src="contoh-hasil/angling-dharma4.png" width=440>
+<img src="contoh-hasil/angling-dharma4.png" width=480>
 
 ## Bagaimana Ini Dibuat?
 
