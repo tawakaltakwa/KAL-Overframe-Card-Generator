@@ -406,8 +406,8 @@ input[type="file"] {
 }
 
 .top-bar-link:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: #3b82f6;
+  background: #3b82f6;
+  color: #ffffff;
 }
 
 .top-bar-clock {
