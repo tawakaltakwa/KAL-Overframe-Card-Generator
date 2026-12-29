@@ -1,0 +1,27 @@
+# Overframe Card Generator
+
+Create custom Yu-Gi-Oh Overframe Card.<br>
+For English Description, find icon copilot on this github page or use your prefered translation method/tool.<br>
+<br>
+Hasil kartu berukuran 1200 px (lebar) x 1750 px (tinggi) dalam mode crop karakter. Ukuran akan menyesuaikan karakter jika menggunakan mode tanpa crop karakter.<br>
+
+## Cara Penggunaan
+Kunjungi : [KAL Overframe Card Generator](https://tawakaltakwa.github.io/KAL-Overframe-Card-Generator/)
+
+Persiapkan 2 gambar, 1 untuk background dan 1 untuk foreground character dengan latar transparan. Jika menggunakan 1 gambar, ditempatkan di background dan sembunyikan character.
+
+## Bagaimana Ini Dibuat?
+
+- Kebanyakan icon seperti <img src="gambar/anime/st-continuous.png" height="20"> dan sebagainya di ambil dari [Yu-Gi-Oh! Wiki Fandom](https://yugioh.fandom.com/wiki/Continuous_Spell_Card), ada yang langsung dipakai dan ada yang diedit dulu.
+- Latar Kartu tekstur polos di generate menggunakan gemini AI, kemudian di edit menggunakan GIMP untuk membuat lubang kotak tengah atau penyesuaian lain.
+- Frame textbox hasil crop dari gambar random di web, di upscale terlebih dahulu.
+- Saya hanya punya konsep, kebanyakan kode di generate di Antigravity, sebagian kecil saya coba di generate di Devin.
+- Ukuran dan Koordinat penempatan komponen seperti teks atau icon yang agak rancu apalagi itu pendulum yang lebih banyak komponennya kacau banget (makanya dipisah jadi page Monster dan Monster Pendulum), saya coba edit manual agar terlihat lebih pantas.
+- [Cinzel](https://fonts.google.com/specimen/Cinzel?preview.script=Latn) -  Font yang digunakan untuk Nama Kartu, Type, ATK/DEF, dan beberapa teks lainnya.
+- [Lustria](https://fonts.google.com/specimen/Lustria?preview.script=Latn) - Font yang digunakan di teks effect/lore kartu.
+- [YGO Number Font](https://www.deviantart.com/alanmac95/art/Yugioh---Number's-Font-544970787) - font angka yang digunakan di Number Card Name di preset XYZ.
+- [Popstar](https://www.ffonts.net/popstarregular.font) - font Popstar yang digunakan di Link Monster Rating.
+
+## Lainnya
+
+Yu-Gi-Oh! is a trademark of Shueisha and Konami. This fan project is not affiliated with or endorsed by Shueisha or Konami.
