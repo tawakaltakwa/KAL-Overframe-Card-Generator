@@ -88,44 +88,91 @@ function drawCover(img, x, y, w, h) {
     ctx.drawImage(img, x, y + (h - drawH) / 2, drawW, drawH);
   }
 }
-function wrapLines(text, width) {
+function wrapSegmentLines(text, maxWidth) {
+  const paragraphs = (text || "").replace(/\r\n/g, "\n").split("\n");
   const lines = [];
-  for (const paragraph of (text || "").replace(/\r\n/g, "\n").split("\n")) {
+  for (const paragraph of paragraphs) {
     const trimmed = paragraph.trim();
-    if (!trimmed) { lines.push(""); continue; }
-    let line = "";
-    for (const word of trimmed.split(/\s+/)) {
-      const test = line ? `${line} ${word}` : word;
-      if (ctx.measureText(test).width <= width || !line) line = test;
-      else { lines.push(line); line = word; }
+    if (!trimmed) {
+      lines.push({ text: "", justify: false });
+      continue;
     }
-    lines.push(line);
+    const words = trimmed.split(/\s+/);
+    let currentLine = "";
+    for (const word of words) {
+      const testLine = currentLine ? `${currentLine} ${word}` : word;
+      if (ctx.measureText(testLine).width <= maxWidth) currentLine = testLine;
+      else {
+        if (currentLine) lines.push({ text: currentLine, justify: true });
+        currentLine = word;
+      }
+    }
+    if (currentLine) lines.push({ text: currentLine, justify: false });
   }
   return lines;
 }
+function drawJustifiedLine(line, x, y, maxWidth) {
+  const words = line.split(/\s+/);
+  if (words.length <= 1) {
+    ctx.fillText(line, x, y);
+    return;
+  }
+  const totalWordsWidth = words.reduce((sum, word) => sum + ctx.measureText(word).width, 0);
+  const spacePerGap = (maxWidth - totalWordsWidth) / (words.length - 1);
+  if (spacePerGap > ctx.measureText(" ").width * 3.5) {
+    ctx.fillText(line, x, y);
+    return;
+  }
+  let cursorX = x;
+  for (const word of words) {
+    ctx.fillText(word, cursorX, y);
+    cursorX += ctx.measureText(word).width + spacePerGap;
+  }
+}
+function getEffectType(card) {
+  const selected = document.querySelector(`input[name="effect-type-${card.key}"]:checked`);
+  return selected?.value || "effect";
+}
+function getEffectLabel(type) {
+  if (type === "multi") return "[MULTI-CHOICE EFFECT]";
+  if (type === "continuous") return "[CONTINUOUS EFFECT]";
+  return "[EFFECT]";
+}
 function drawDescription(x, y, w, h, card) {
-  const text = [`[REQUIREMENT] ${value(card, "req") || "None"}`, "[EFFECT]", value(card, "effect") || "None"].join("\n");
-  const boxX = x + 100, boxY = y + 302, boxW = w - 84, boxH = h - 320;
+  const rule = value(card, "rule");
+  const segments = [];
+  if (rule) segments.push(rule);
+  segments.push(`[REQUIREMENT] ${value(card, "req") || "None"}`);
+  segments.push(`${getEffectLabel(getEffectType(card))} ${value(card, "effect") || "None"}`);
+  const fullText = segments.join("\n");
+  const boxX = x + 100;
+  const boxY = y + 300;
+  const boxWidth = w - 84;
+  const boxHeight = h - 320;
   ctx.save();
   ctx.fillStyle = "#111111";
   ctx.textBaseline = "top";
   ctx.textAlign = "left";
-  let size = 34;
-  let lines = [];
-  let height = 0;
-  while (size >= 16) {
-    ctx.font = `${size}px "textEffectFont", serif`;
-    lines = wrapLines(text, boxW);
-    height = lines.length * size * 1.24;
-    if (height <= boxH) break;
-    size--;
+  let fontSize = 34;
+  const minFontSize = 16;
+  let finalLines = [];
+  let lineHeight = fontSize * 1.24;
+  while (fontSize >= minFontSize) {
+    ctx.font = `${fontSize}px "textEffectFont", serif`;
+    lineHeight = fontSize * 1.24;
+    finalLines = wrapSegmentLines(fullText, boxWidth);
+    if (finalLines.length * lineHeight <= boxHeight) break;
+    fontSize -= 1;
   }
-  ctx.font = `${size}px "textEffectFont", serif`;
+  ctx.font = `${fontSize}px "textEffectFont", serif`;
   let drawY = boxY;
-  for (const line of lines) {
-    if (drawY + size * 1.24 > boxY + boxH) break;
-    ctx.fillText(line, boxX, drawY);
-    drawY += size * 1.24;
+  for (const line of finalLines) {
+    if (drawY + lineHeight > boxY + boxHeight + 4) break;
+    if (line.text) {
+      if (line.justify) drawJustifiedLine(line.text, boxX, drawY, boxWidth);
+      else ctx.fillText(line.text, boxX, drawY);
+    }
+    drawY += lineHeight;
   }
   ctx.restore();
 }
@@ -300,6 +347,7 @@ $("download-btn").addEventListener("click", () => {
   link.click();
 });
 document.querySelectorAll("input, select, textarea").forEach((element) => {
-  element.addEventListener(element.tagName === "INPUT" && element.type !== "file" ? "input" : "change", renderCard);
+  element.addEventListener(element.tagName === "INPUT" && element.type === "file" ? "change" : "input", renderCard);
+  if (element.type === "radio") element.addEventListener("change", renderCard);
 });
 document.fonts.ready.then(renderCard);
