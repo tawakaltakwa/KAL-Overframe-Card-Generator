@@ -414,7 +414,29 @@ async function renderCard() {
     toggleLegend.checked ? loadImage(LEGEND_ICON) : Promise.resolve(null),
   ]);
 
-  ctx.clearRect(0, 0, CARD_WIDTH, CARD_HEIGHT);
+  const activeCharImg = state.charImg || defaultCharImg;
+  const charRect =
+    toggleCharacter.checked && activeCharImg
+      ? getCharacterDrawRect(activeCharImg)
+      : null;
+  const uncrop = charCropSelect.value === "uncrop" && charRect;
+
+  const minX = uncrop ? Math.min(0, charRect.x) : 0;
+  const minY = uncrop ? Math.min(0, charRect.y) : 0;
+  const maxX = uncrop ? Math.max(CARD_WIDTH, charRect.x + charRect.w) : CARD_WIDTH;
+  const maxY = uncrop ? Math.max(CARD_HEIGHT, charRect.y + charRect.h) : CARD_HEIGHT;
+
+  const outW = Math.ceil(maxX - minX);
+  const outH = Math.ceil(maxY - minY);
+
+  if (canvas.width !== outW || canvas.height !== outH) {
+    canvas.width = outW;
+    canvas.height = outH;
+  }
+
+  ctx.clearRect(0, 0, outW, outH);
+  ctx.save();
+  ctx.translate(-minX, -minY);
 
   const activeBgImg = state.bgImg || defaultBgImg;
   if (activeBgImg) {
@@ -432,9 +454,7 @@ async function renderCard() {
     ctx.drawImage(frameImg, 0, 0, CARD_WIDTH, CARD_HEIGHT);
   }
 
-  const activeCharImg = state.charImg || defaultCharImg;
-  if (toggleCharacter.checked && activeCharImg) {
-    const rect = getCharacterDrawRect(activeCharImg);
+  if (charRect) {
     ctx.save();
     if (charCropSelect.value === "crop") {
       ctx.beginPath();
@@ -447,7 +467,7 @@ async function renderCard() {
       ctx.shadowOffsetX = 0;
       ctx.shadowOffsetY = 0;
     }
-    ctx.drawImage(activeCharImg, rect.x, rect.y, rect.w, rect.h);
+    ctx.drawImage(activeCharImg, charRect.x, charRect.y, charRect.w, charRect.h);
     ctx.restore();
   }
 
@@ -470,6 +490,8 @@ async function renderCard() {
       drawRushDescription(tbX, tbY, tbW, tbH, cardReqInput.value, cardEffectInput.value);
     }
   }
+
+  ctx.restore();
 }
 
 function updateSpellTypeVisibility() {
