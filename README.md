@@ -28,7 +28,7 @@ Untuk Rush Duel Combined Maximum menggunakan 1 background dan 3 foreground karak
 - Latar Kartu tekstur polos di generate menggunakan gemini AI, kemudian di edit menggunakan GIMP untuk membuat lubang kotak tengah atau penyesuaian lain.
 - Frame textbox hasil crop dari gambar random di web, di upscale terlebih dahulu.
 - Saya hanya punya konsep, kebanyakan kode di generate di Antigravity, sebagian kecil saya coba di generate di Devin.
-- Ukuran dan Koordinat penempatan komponen seperti teks atau icon yang agak rancu apalagi itu pendulum yang lebih banyak komponennya kacau banget (makanya dipisah jadi page Monster dan Monster Pendulum), saya coba edit manual agar terlihat lebih pantas.
+- Ukuran dan Koordinat penempatan komponen seperti teks atau icon yang agak rancu apalagi itu pendulum yang lebih banyak komponennya kacau banget (makanya dipisah jadi page Monster dan Monster Pendulum), saya coba edit manual agar terlihat lebih pantas. Dan Ternyata Combined Maximum Rush Duel lebih rancu/ngaco dari pendulum.
 - [Cinzel](https://fonts.google.com/specimen/Cinzel?preview.script=Latn) -  Font yang digunakan untuk Nama Kartu, Type, ATK/DEF, dan beberapa teks lainnya.
 - [Lustria](https://fonts.google.com/specimen/Lustria?preview.script=Latn) - Font yang digunakan di teks effect/lore kartu.
 - [YGO Number Font](https://www.deviantart.com/alanmac95/art/Yugioh---Number's-Font-544970787) - font angka yang digunakan di Number Card Name di preset XYZ.
