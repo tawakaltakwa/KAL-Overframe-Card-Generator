@@ -423,8 +423,10 @@ function drawRushMonsterDescription(tbX, tbY, tbW, tbH, presetKey) {
   } else {
     const reqClean = (cardReqInput.value || "").trim() || "None";
     const effClean = (cardEffectInput.value || "").trim() || "None";
-    const effLabel =
-      getSelectedEffectType() === "multi" ? "[MULTI-CHOICE EFFECT]" : "[EFFECT]";
+    const effType = getSelectedEffectType();
+    let effLabel = "[EFFECT]";
+    if (effType === "multi") effLabel = "[MULTI-CHOICE EFFECT]";
+    else if (effType === "continuous") effLabel = "[CONTINUOUS EFFECT]";
 
     const segments = [];
     if (ruleClean) segments.push(ruleClean);
@@ -487,11 +489,16 @@ async function renderCard() {
 
   const allowLegend = presetKey === "normal" || presetKey === "effect";
 
+  const textboxSrc =
+    presetKey === "maximum" && (maximumPosSelect.value === "left" || maximumPosSelect.value === "right")
+      ? "gambar/rush/tb-rush-effect.png"
+      : preset.textbox;
+
   const [defaultBgImg, defaultCharImg, frameImg, tbImg, orbImg, legendImg] = await Promise.all([
     state.bgImg ? Promise.resolve(state.bgImg) : loadImage("hutan2.png"),
     state.charImg ? Promise.resolve(state.charImg) : loadImage("anglingdharma1.webp"),
     loadImage(preset.frame),
-    loadImage(preset.textbox),
+    loadImage(textboxSrc),
     loadImage(orbSrc),
     allowLegend && toggleLegend.checked ? loadImage(LEGEND_ICON) : Promise.resolve(null),
   ]);

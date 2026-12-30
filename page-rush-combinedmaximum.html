@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yu-Gi-Oh! Rush Duel Combined Maximum Generator</title>
+  <link rel="stylesheet" href="style.css?v=2" />
+</head>
+<body class="app-page combined-maximum-page">
+  <div class="app-layout">
+    <aside class="controls-panel">
+      <header class="panel-header">
+        <a href="index.html" class="back-link">&larr; Main Menu</a>
+        <h1>Rush Combined Maximum Generator</h1>
+        <p>(3600 &times; 1750)</p>
+      </header>
+
+      <form class="controls-form" onsubmit="return false;">
+        <section class="combined-card-input" aria-labelledby="maximum-left-title">
+          <h2 id="maximum-left-title">MAXIMUM L</h2>
+          <div class="form-group"><label for="name-l">Nama Kartu</label><input id="name-l" type="text" value="Kalari" /></div>
+          <div class="form-group"><label for="attr-l">Attribute</label><select id="attr-l"><option value="light" selected>LIGHT</option><option value="dark">DARK</option><option value="fire">FIRE</option><option value="water">WATER</option><option value="earth">EARTH</option><option value="wind">WIND</option></select></div>
+          <div class="form-group"><label for="race-l">Race / Type</label><select id="race-l"><option>Dragon</option><option>Zombie</option><option>Fiend</option><option>Pyro</option><option>Sea Serpent</option><option>Rock</option><option>Machine</option><option>Fish</option><option>Dinosaur</option><option>Insect</option><option>Beast</option><option>Beast-Warrior</option><option>Plant</option><option>Aqua</option><option selected>Warrior</option><option>Winged-Beast</option><option>Fairy</option><option>Spellcaster</option><option>Thunder</option><option>Reptile</option><option>Psychic</option><option>Wyrm</option><option>Cyberse</option><option>Cyborg</option><option>Magical Knight</option><option>High Dragon</option><option>Celestial Warrior</option><option>Omega Psychic</option><option>Galaxy</option></select></div>
+          <div class="form-group"><label for="level-l">Level</label><input id="level-l" type="number" min="1" max="12" value="7" /></div>
+          <div class="form-group"><label for="atk-l">ATK</label><input id="atk-l" type="text" maxlength="4" value="2500" /></div>
+          <div class="form-group"><label for="def-l">DEF</label><input id="def-l" type="text" maxlength="4" value="2000" /></div>
+          <div class="form-group"><label for="req-l">Requirement</label><textarea id="req-l" rows="2">None</textarea></div>
+          <div class="form-group"><label for="effect-l">Effect</label><textarea id="effect-l" rows="3">None</textarea></div>
+          <div class="form-group"><label for="char-l">Character</label><input id="char-upload-l" type="file" accept="image/*" /><div class="file-row"><button id="char-reset-l" class="btn-secondary" type="button">Reset</button></div><div class="pos-controls"><button class="btn-secondary pos-btn" data-card="l" data-dx="0" data-dy="-20" type="button">&#9650;</button><div class="pos-row"><button class="btn-secondary pos-btn" data-card="l" data-dx="-20" data-dy="0" type="button">&#9664;</button><button class="btn-secondary pos-btn" data-card="l" data-dx="20" data-dy="0" type="button">&#9654;</button></div><button class="btn-secondary pos-btn" data-card="l" data-dx="0" data-dy="20" type="button">&#9660;</button></div></div>
+        </section>
+
+        <section class="combined-card-input" aria-labelledby="maximum-center-title">
+          <h2 id="maximum-center-title">MAXIMUM CENTER</h2>
+          <div class="form-group"><label for="name-c">Nama Kartu</label><input id="name-c" type="text" value="Langah" /></div>
+          <div class="form-group"><label for="attr-c">Attribute</label><select id="attr-c"><option value="light" selected>LIGHT</option><option value="dark">DARK</option><option value="fire">FIRE</option><option value="water">WATER</option><option value="earth">EARTH</option><option value="wind">WIND</option></select></div>
+          <div class="form-group"><label for="race-c">Race / Type</label><select id="race-c"><option>Dragon</option><option>Zombie</option><option>Fiend</option><option>Pyro</option><option>Sea Serpent</option><option>Rock</option><option>Machine</option><option>Fish</option><option>Dinosaur</option><option>Insect</option><option>Beast</option><option>Beast-Warrior</option><option>Plant</option><option>Aqua</option><option selected>Warrior</option><option>Winged-Beast</option><option>Fairy</option><option>Spellcaster</option><option>Thunder</option><option>Reptile</option><option>Psychic</option><option>Wyrm</option><option>Cyberse</option><option>Cyborg</option><option>Magical Knight</option><option>High Dragon</option><option>Celestial Warrior</option><option>Omega Psychic</option><option>Galaxy</option></select></div>
+          <div class="form-group"><label for="level-c">Level</label><input id="level-c" type="number" min="1" max="12" value="7" /></div>
+          <div class="form-group"><label for="atk-c">ATK</label><input id="atk-c" type="text" maxlength="4" value="2500" /></div>
+          <div class="form-group"><label for="def-c">DEF</label><input id="def-c" type="text" maxlength="4" value="2000" /></div>
+          <div class="form-group"><label for="maximum-atk-c">Maximum ATK</label><input id="maximum-atk-c" type="text" maxlength="4" value="3500" /></div>
+          <div class="form-group"><label for="req-c">Requirement</label><textarea id="req-c" rows="2">None</textarea></div>
+          <div class="form-group"><label for="effect-c">Effect</label><textarea id="effect-c" rows="3">None</textarea></div>
+          <div class="form-group"><label for="char-c">Character</label><input id="char-upload-c" type="file" accept="image/*" /><div class="file-row"><button id="char-reset-c" class="btn-secondary" type="button">Reset</button></div><div class="pos-controls"><button class="btn-secondary pos-btn" data-card="c" data-dx="0" data-dy="-20" type="button">&#9650;</button><div class="pos-row"><button class="btn-secondary pos-btn" data-card="c" data-dx="-20" data-dy="0" type="button">&#9664;</button><button class="btn-secondary pos-btn" data-card="c" data-dx="20" data-dy="0" type="button">&#9654;</button></div><button class="btn-secondary pos-btn" data-card="c" data-dx="0" data-dy="20" type="button">&#9660;</button></div></div>
+        </section>
+
+        <section class="combined-card-input" aria-labelledby="maximum-right-title">
+          <h2 id="maximum-right-title">MAXIMUM R</h2>
+          <div class="form-group"><label for="name-r">Nama Kartu</label><input id="name-r" type="text" value="Wasindri" /></div>
+          <div class="form-group"><label for="attr-r">Attribute</label><select id="attr-r"><option value="light" selected>LIGHT</option><option value="dark">DARK</option><option value="fire">FIRE</option><option value="water">WATER</option><option value="earth">EARTH</option><option value="wind">WIND</option></select></div>
+          <div class="form-group"><label for="race-r">Race / Type</label><select id="race-r"><option>Dragon</option><option>Zombie</option><option>Fiend</option><option>Pyro</option><option>Sea Serpent</option><option>Rock</option><option>Machine</option><option>Fish</option><option>Dinosaur</option><option>Insect</option><option>Beast</option><option>Beast-Warrior</option><option>Plant</option><option>Aqua</option><option selected>Warrior</option><option>Winged-Beast</option><option>Fairy</option><option>Spellcaster</option><option>Thunder</option><option>Reptile</option><option>Psychic</option><option>Wyrm</option><option>Cyberse</option><option>Cyborg</option><option>Magical Knight</option><option>High Dragon</option><option>Celestial Warrior</option><option>Omega Psychic</option><option>Galaxy</option></select></div>
+          <div class="form-group"><label for="level-r">Level</label><input id="level-r" type="number" min="1" max="12" value="7" /></div>
+          <div class="form-group"><label for="atk-r">ATK</label><input id="atk-r" type="text" maxlength="4" value="2500" /></div>
+          <div class="form-group"><label for="def-r">DEF</label><input id="def-r" type="text" maxlength="4" value="2000" /></div>
+          <div class="form-group"><label for="req-r">Requirement</label><textarea id="req-r" rows="2">None</textarea></div>
+          <div class="form-group"><label for="effect-r">Effect</label><textarea id="effect-r" rows="3">None</textarea></div>
+          <div class="form-group"><label for="char-r">Character</label><input id="char-upload-r" type="file" accept="image/*" /><div class="file-row"><button id="char-reset-r" class="btn-secondary" type="button">Reset</button></div><div class="pos-controls"><button class="btn-secondary pos-btn" data-card="r" data-dx="0" data-dy="-20" type="button">&#9650;</button><div class="pos-row"><button class="btn-secondary pos-btn" data-card="r" data-dx="-20" data-dy="0" type="button">&#9664;</button><button class="btn-secondary pos-btn" data-card="r" data-dx="20" data-dy="0" type="button">&#9654;</button></div><button class="btn-secondary pos-btn" data-card="r" data-dx="0" data-dy="20" type="button">&#9660;</button></div></div>
+        </section>
+
+        <div class="divider"></div>
+        <button id="download-btn" class="btn-primary" type="button">Download PNG (3600 &times; 1750)</button>
+      </form>
+    </aside>
+
+    <main class="preview-panel">
+      <div class="canvas-wrapper">
+        <canvas id="card-canvas" width="3600" height="1750"></canvas>
+      </div>
+    </main>
+  </div>
+  <script src="page-rush-combinedmaximum.js"></script>
+</body>
+</html>

@@ -267,6 +267,31 @@ input[type="file"] {
   overscroll-behavior: contain;
 }
 
+.combined-card-input {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid #363d4f;
+  border-radius: 10px;
+  background: #12151d;
+}
+
+.combined-card-input h2 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+}
+
+.canvas-wrapper {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .preview-wrapper {
   display: flex;
   align-items: center;
@@ -287,6 +312,14 @@ input[type="file"] {
 
 #card-canvas:active {
   cursor: grabbing;
+}
+
+.combined-maximum-page #card-canvas {
+  max-height: calc(100vh - 48px);
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  aspect-ratio: 36 / 17.5;
 }
 
 @media (min-width: 901px) {
