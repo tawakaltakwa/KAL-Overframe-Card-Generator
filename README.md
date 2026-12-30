@@ -9,7 +9,7 @@ Hasil kartu berukuran 1200 px (lebar) x 1750 px (tinggi) dalam mode crop karakte
 Kunjungi : [KAL Overframe Card Generator](https://tawakaltakwa.github.io/KAL-Overframe-Card-Generator/)
 
 Persiapkan 2 gambar, 1 untuk background dan 1 untuk foreground character dengan latar transparan. Jika menggunakan 1 gambar, ditempatkan di background dan sembunyikan character.
-Untuk Rush Duel Combined Maximum menggunakan 1 background dan 3 foreground karakter untuk kiri, tengah, kanan.
+Untuk Rush Duel Combined Maximum menggunakan 1 background dan 3 foreground karakter untuk  [L], Center, dan [R].
 
 ## Contoh Hasil
 
