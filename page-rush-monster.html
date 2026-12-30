@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yu-Gi-Oh! Rush Duel Monster Card Generator</title>
+  <link rel="stylesheet" href="style.css?v=2" />
+</head>
+
+<body class="app-page">
+  <div class="app-layout">
+    <aside class="controls-panel">
+      <header class="panel-header">
+        <a href="index.html" class="back-link">&larr; Main Menu</a>
+        <h1>Rush Monster Generator</h1>
+        <p>(1200 &times; 1750)</p>
+      </header>
+
+      <form id="card-form" class="controls-form" onsubmit="return false;">
+        <div class="form-group">
+          <label for="preset-select">Preset Kartu</label>
+          <select id="preset-select">
+            <option value="normal">1. Normal Monster</option>
+            <option value="effect" selected>2. Effect Monster</option>
+            <option value="fusion">3. Fusion Monster</option>
+            <option value="ritual">4. Ritual Monster</option>
+            <option value="maximum">5. Maximum Monster</option>
+          </select>
+        </div>
+
+        <div class="form-group hidden" id="maximum-pos-group">
+          <label for="maximum-pos-select">Posisi Maximum</label>
+          <select id="maximum-pos-select">
+            <option value="center" selected>Center</option>
+            <option value="left">Left [L]</option>
+            <option value="right">Right [R]</option>
+          </select>
+        </div>
+
+        <div class="form-group hidden" id="maximum-atk-group">
+          <label for="maximum-atk-input">Maximum ATK</label>
+          <input type="text" id="maximum-atk-input" maxlength="4" value="3500" placeholder="Contoh: 3500" />
+        </div>
+
+        <div class="form-group checkbox-group">
+          <label class="checkbox-label" for="toggle-descriptor">
+            <input type="checkbox" id="toggle-descriptor" checked />
+            <span>Tampilkan Layer Descriptor</span>
+          </label>
+        </div>
+
+        <div class="form-group checkbox-group" id="legend-group">
+          <label class="checkbox-label" for="toggle-legend">
+            <input type="checkbox" id="toggle-legend" />
+            <span>LEGEND</span>
+          </label>
+        </div>
+
+        <div class="form-group">
+          <label for="card-name">Nama Kartu</label>
+          <input type="text" id="card-name" value="Angling Dharma" placeholder="Masukkan nama kartu..." />
+        </div>
+
+        <div class="form-group">
+          <label for="attr-select">Attribute (Element)</label>
+          <select id="attr-select">
+            <option value="light" selected>LIGHT</option>
+            <option value="dark">DARK</option>
+            <option value="fire">FIRE</option>
+            <option value="water">WATER</option>
+            <option value="earth">EARTH</option>
+            <option value="wind">WIND</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="race-select">Race / Type</label>
+          <select id="race-select">
+            <option value="Dragon">Dragon</option>
+            <option value="Zombie">Zombie</option>
+            <option value="Fiend">Fiend</option>
+            <option value="Pyro">Pyro</option>
+            <option value="Sea Serpent">Sea Serpent</option>
+            <option value="Rock">Rock</option>
+            <option value="Machine">Machine</option>
+            <option value="Fish">Fish</option>
+            <option value="Dinosaur">Dinosaur</option>
+            <option value="Insect">Insect</option>
+            <option value="Beast">Beast</option>
+            <option value="Beast-Warrior">Beast-Warrior</option>
+            <option value="Plant">Plant</option>
+            <option value="Aqua">Aqua</option>
+            <option value="Warrior" selected>Warrior</option>
+            <option value="Winged-Beast">Winged-Beast</option>
+            <option value="Fairy">Fairy</option>
+            <option value="Spellcaster">Spellcaster</option>
+            <option value="Thunder">Thunder</option>
+            <option value="Reptile">Reptile</option>
+            <option value="Psychic">Psychic</option>
+            <option value="Wyrm">Wyrm</option>
+            <option value="Cyberse">Cyberse</option>
+            <option value="Cyborg">Cyborg</option>
+            <option value="Magical Knight">Magical Knight</option>
+            <option value="High Dragon">High Dragon</option>
+            <option value="Celestial Warrior">Celestial Warrior</option>
+            <option value="Omega Psychic">Omega Psychic</option>
+            <option value="Galaxy">Galaxy</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="level-input">Level (1 - 12)</label>
+          <input type="number" id="level-input" min="1" max="12" value="7" />
+        </div>
+
+        <div class="form-group">
+          <label for="atk-input">ATK</label>
+          <input type="text" id="atk-input" maxlength="4" value="2500" placeholder="Contoh: 2500" />
+        </div>
+
+        <div class="form-group">
+          <label for="def-input">DEF</label>
+          <input type="text" id="def-input" maxlength="4" value="2000" placeholder="Contoh: 2000" />
+        </div>
+
+        <div class="form-group">
+          <label for="card-rule">Rule / Flavor Text</label>
+          <textarea id="card-rule" rows="2" placeholder="Opsional: syarat summon / teks flavor..."></textarea>
+        </div>
+
+        <div class="form-group" id="req-group">
+          <label for="card-req">Requirement</label>
+          <textarea id="card-req" rows="2"
+            placeholder="Masukkan requirement...">Send the top card of your Deck to the GY.</textarea>
+        </div>
+
+        <div class="form-group" id="effect-type-group">
+          <label>Jenis Efek</label>
+          <div style="display: flex; gap: 14px; margin-top: 4px;">
+            <label class="checkbox-label">
+              <input type="radio" name="effect-type" value="effect" checked />
+              <span>[EFFECT]</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="radio" name="effect-type" value="multi" />
+              <span>[MULTI-CHOICE EFFECT]</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group" id="effect-group">
+          <label for="card-effect">Effect</label>
+          <textarea id="card-effect" rows="4"
+            placeholder="Masukkan efek kartu...">This card gains 400 ATK until the end of this turn.</textarea>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="form-group">
+          <label for="bg-upload">Background</label>
+          <div class="file-row">
+            <input type="file" id="bg-upload" accept="image/*" />
+            <button type="button" id="bg-reset" class="btn-secondary">Reset</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="bg-mode">Mode Background</label>
+          <select id="bg-mode">
+            <option value="stretch" selected>Stretch penuh (1200 &times; 1750)</option>
+            <option value="cover">Paskan lebar/tinggi, lebihnya di-crop</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="char-upload">Character</label>
+          <label class="checkbox-label" for="toggle-character">
+            <input type="checkbox" id="toggle-character" checked />
+            <span>Tampilkan Character</span>
+          </label>
+          <div class="file-row">
+            <input type="file" id="char-upload" accept="image/*" />
+            <button type="button" id="char-reset" class="btn-secondary">Reset</button>
+          </div>
+          <p class="helper-text">
+            Posisi karakter dapat diatur dengan drag mouse langsung pada preview, atau menggunakan tombol panah di
+            bawah.
+          </p>
+          <div class="pos-controls">
+            <button type="button" class="btn-secondary pos-btn" data-dx="0" data-dy="-20"
+              title="Geser Atas">&#9650;</button>
+            <div class="pos-row">
+              <button type="button" class="btn-secondary pos-btn" data-dx="-20" data-dy="0"
+                title="Geser Kiri">&#9664;</button>
+              <button type="button" id="char-pos-reset" class="btn-secondary pos-reset-btn"
+                title="Reset Posisi">Center</button>
+              <button type="button" class="btn-secondary pos-btn" data-dx="20" data-dy="0"
+                title="Geser Kanan">&#9654;</button>
+            </div>
+            <button type="button" class="btn-secondary pos-btn" data-dx="0" data-dy="20"
+              title="Geser Bawah">&#9660;</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="char-mode">Ukuran / Mode Character</label>
+          <select id="char-mode">
+            <option value="original">Original: Seadanya (ukuran asli, crop jika berlebih)</option>
+            <option value="fit" selected>Fit: Paskan tanpa stretch (proporsional)</option>
+            <option value="cover">Cover: Paskan lebar/tinggi, lebihnya di-crop</option>
+            <option value="stretch">Stretch: Stretch ke ukuran kartu (1200 &times; 1750)</option>
+            <option value="manual">Manual Zoom</option>
+          </select>
+        </div>
+
+        <div class="form-group hidden" id="char-zoom-group">
+          <label>Zoom Manual</label>
+          <div class="zoom-controls">
+            <button type="button" id="char-zoom-out" class="btn-secondary zoom-btn" title="Zoom Out">&#8722;</button>
+            <div class="zoom-level-wrap">
+              <input type="number" id="char-zoom-level" class="zoom-level-input" min="10" max="1000" step="1"
+                value="100" />
+              <span>%</span>
+            </div>
+            <button type="button" id="char-zoom-in" class="btn-secondary zoom-btn" title="Zoom In">+</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="char-crop">Batas Kanvas Character</label>
+          <select id="char-crop">
+            <option value="crop" selected>Crop sesuai ukuran kartu (1200 &times; 1750)</option>
+            <option value="uncrop">Tanpa crop (lebihan karakter ikut tercetak)</option>
+          </select>
+        </div>
+
+        <div class="form-group checkbox-group">
+          <label class="checkbox-label" for="toggle-char-shadow">
+            <input type="checkbox" id="toggle-char-shadow" />
+            <span>Shadow Character</span>
+          </label>
+        </div>
+
+        <div class="form-group hidden" id="char-shadow-group">
+          <label for="char-shadow-color">Warna Shadow</label>
+          <input type="color" id="char-shadow-color" value="#00ffff" />
+        </div>
+
+        <div class="divider"></div>
+
+        <button type="button" id="download-btn" class="btn-primary">Download PNG (1200 &times; 1750)</button>
+      </form>
+    </aside>
+
+    <main class="preview-panel">
+      <div class="canvas-wrapper">
+        <canvas id="card-canvas" width="1200" height="1750"></canvas>
+      </div>
+    </main>
+  </div>
+
+  <script src="page-rush-monster.js"></script>
+</body>
+
+</html>
