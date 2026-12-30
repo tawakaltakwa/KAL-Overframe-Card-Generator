@@ -6,12 +6,13 @@ const canvas = document.getElementById("card-canvas");
 const ctx = canvas.getContext("2d");
 const ORBS = { light: "gambar/LIGHT.svg", dark: "gambar/DARK.svg", fire: "gambar/FIRE.svg", water: "gambar/WATER.svg", earth: "gambar/EARTH.svg", wind: "gambar/WIND.svg" };
 const cards = [
-  { key: "l", offset: 0, position: "left", suffix: " [L]", char: null, userChar: null, x: 0, y: 0, charZoom: 1 },
-  { key: "c", offset: CARD_WIDTH, position: "center", suffix: "", char: null, userChar: null, x: 0, y: 0, charZoom: 1 },
-  { key: "r", offset: CARD_WIDTH * 2, position: "right", suffix: " [R]", char: null, userChar: null, x: 0, y: 0, charZoom: 1 },
+  { key: "l", offset: 0, position: "left", suffix: " [L]", char: null, userChar: null, x: 0, y: 0, charZoom: 1, mode: "fit", crop: "crop" },
+  { key: "c", offset: CARD_WIDTH, position: "center", suffix: "", char: null, userChar: null, x: 0, y: 0, charZoom: 1, mode: "fit", crop: "crop" },
+  { key: "r", offset: CARD_WIDTH * 2, position: "right", suffix: " [R]", char: null, userChar: null, x: 0, y: 0, charZoom: 1, mode: "fit", crop: "crop" },
 ];
 const cache = new Map();
 let dragging = null;
+let charZoom = 1;
 
 function $(id) { return document.getElementById(id); }
 function loadImage(src) {
@@ -38,13 +39,15 @@ function loadUserImage(file) {
 }
 function clamp(value, min, max) { return Math.min(max, Math.max(min, value)); }
 function value(card, suffix) { return $(`${suffix}-${card.key}`).value.trim(); }
-function getMode() { return "fit"; }
+function getMode() { return $("char-mode-global").value; }
 function getDrawSize(img, card) {
   const mode = getMode();
-  if (mode === "original") return { w: img.width, h: img.height };
-  if (mode === "manual") return { w: img.width * card.charZoom, h: img.height * card.charZoom };
+  const iw = img.naturalWidth || img.width;
+  const ih = img.naturalHeight || img.height;
+  if (mode === "original") return { w: iw, h: ih };
+  if (mode === "manual") return { w: iw * charZoom, h: ih * charZoom };
   if (mode === "stretch") return { w: CARD_WIDTH, h: CARD_HEIGHT };
-  const ratio = img.width / img.height;
+  const ratio = iw / ih;
   const cardRatio = CARD_WIDTH / CARD_HEIGHT;
   if (mode === "fit") {
     return ratio > cardRatio ? { w: CARD_WIDTH, h: CARD_WIDTH / ratio } : { w: CARD_HEIGHT * ratio, h: CARD_HEIGHT };
@@ -52,15 +55,8 @@ function getDrawSize(img, card) {
   return ratio > cardRatio ? { w: CARD_HEIGHT * ratio, h: CARD_HEIGHT } : { w: CARD_WIDTH, h: CARD_WIDTH / ratio };
 }
 function clampPosition(card) {
-  const img = card.userChar || card.char;
-  if (!img) return;
-  const size = getDrawSize(img, card);
-  const minX = CARD_WIDTH / 2 - size.w / 2;
-  const maxX = CARD_WIDTH / 2 + size.w / 2;
-  const minY = CARD_HEIGHT / 2 - size.h / 2;
-  const maxY = CARD_HEIGHT / 2 + size.h / 2;
-  card.x = clamp(card.x, -(size.w / 2), size.w / 2);
-  card.y = clamp(card.y, -(size.h / 2), size.h / 2);
+  card.x = clamp(card.x, -CARD_WIDTH / 2, CARD_WIDTH / 2);
+  card.y = clamp(card.y, -CARD_HEIGHT / 2, CARD_HEIGHT / 2);
 }
 function drawOutlinedText(text, x, y, options = {}) {
   const { fill = "#000000", stroke = "#ffffff", lineWidth = 8, shadowBlur = 10, shadowColor = "rgba(0, 0, 0, 0.85)" } = options;
@@ -176,8 +172,32 @@ function drawDescription(x, y, w, h, card) {
   }
   ctx.restore();
 }
+let customBgImg = null;
+const bgUploadEl = document.getElementById("bg-upload");
+const bgResetEl = document.getElementById("bg-reset");
+const bgModeEl = document.getElementById("bg-mode");
+
+if (bgUploadEl) {
+  bgUploadEl.addEventListener("change", async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    customBgImg = await loadUserImage(file);
+    renderCard();
+  });
+}
+if (bgResetEl) {
+  bgResetEl.addEventListener("click", () => {
+    customBgImg = null;
+    if (bgUploadEl) bgUploadEl.value = "";
+    renderCard();
+  });
+}
+if (bgModeEl) {
+  bgModeEl.addEventListener("change", renderCard);
+}
+
 async function renderCard() {
-  const background = await loadImage("gambar/rush/langit-bg.png");
+  const background = customBgImg || (await loadImage("gambar/rush/langit-bg.png"));
   const frame = await loadImage("gambar/rush/fr-rush-effect.png");
   const texts = { l: await loadImage("gambar/rush/tb-rush-effect.png"), c: await loadImage("gambar/rush/tb-rush-maximum.png"), r: await loadImage("gambar/rush/tb-rush-effect.png") };
   const defaultChars = {
@@ -188,31 +208,85 @@ async function renderCard() {
   const orbs = Object.fromEntries(await Promise.all(Object.entries(ORBS).map(async ([key, src]) => [key, await loadImage(src)])));
   for (const card of cards) {
     card.char = defaultChars[card.key];
-    const img = card.userChar || card.char;
-    if (img) {
+    clampPosition(card);
+  }
+  $("char-zoom-group-global").classList.toggle("hidden", getMode() !== "manual");
+  $("char-zoom-level-global").value = String(Math.round(charZoom * 100));
+
+  const isUncrop = $("char-crop-global").value === "uncrop";
+  let minX = 0;
+  let minY = 0;
+  let maxX = CANVAS_WIDTH;
+  let maxY = CANVAS_HEIGHT;
+
+  if (isUncrop) {
+    for (const card of cards) {
+      const img = card.userChar || card.char;
+      if (!img) continue;
       const size = getDrawSize(img, card);
-      card.x = clamp(card.x, -(size.w / 2), size.w / 2);
-      card.y = clamp(card.y, -(size.h / 2), size.h / 2);
+      const drawX = card.offset + (CARD_WIDTH - size.w) / 2 + card.x;
+      const drawY = (CARD_HEIGHT - size.h) / 2 + card.y;
+      minX = Math.min(minX, drawX);
+      minY = Math.min(minY, drawY);
+      maxX = Math.max(maxX, drawX + size.w);
+      maxY = Math.max(maxY, drawY + size.h);
     }
   }
-  ctx.clearRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
-  if (background) ctx.drawImage(background, 0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
+
+  const outW = Math.ceil(maxX - minX);
+  const outH = Math.ceil(maxY - minY);
+  if (canvas.width !== outW || canvas.height !== outH) {
+    canvas.width = outW;
+    canvas.height = outH;
+  }
+
+  const wrapper = canvas.parentElement;
+  if (wrapper) {
+    const availW = wrapper.clientWidth || window.innerWidth;
+    const availH = Math.max(200, window.innerHeight - 48);
+    const baseScale = Math.min(availW / CANVAS_WIDTH, availH / CANVAS_HEIGHT);
+    canvas.style.maxWidth = "none";
+    canvas.style.maxHeight = "none";
+    canvas.style.width = `${Math.round(outW * baseScale)}px`;
+    canvas.style.height = `${Math.round(outH * baseScale)}px`;
+  }
+
+  ctx.clearRect(0, 0, outW, outH);
+  ctx.save();
+  ctx.translate(-minX, -minY);
+  if (background) {
+    if (bgModeEl && bgModeEl.value === "cover") {
+      drawCover(background, 0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
+    } else {
+      ctx.drawImage(background, 0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
+    }
+  }
   else { ctx.fillStyle = "#111318"; ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT); }
   for (const card of cards) {
+    if (frame) ctx.drawImage(frame, card.offset, 0, CARD_WIDTH, CARD_HEIGHT);
+  }
+  const charOrder = ["l", "r", "c"]
+    .map((key) => cards.find((item) => item.key === key))
+    .filter(Boolean);
+  for (const card of charOrder) {
     const x = card.offset;
-    if (frame) ctx.drawImage(frame, x, 0, CARD_WIDTH, CARD_HEIGHT);
     const img = card.userChar || card.char;
     if (img) {
       const size = getDrawSize(img, card);
       const drawX = x + (CARD_WIDTH - size.w) / 2 + card.x;
       const drawY = (CARD_HEIGHT - size.h) / 2 + card.y;
       ctx.save();
-      ctx.beginPath();
-      ctx.rect(x, 0, CARD_WIDTH, CARD_HEIGHT);
-      ctx.clip();
+      if ($("char-crop-global").value === "crop") {
+        ctx.beginPath();
+        ctx.rect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
+        ctx.clip();
+      }
       ctx.drawImage(img, drawX, drawY, size.w, size.h);
       ctx.restore();
     }
+  }
+  for (const card of cards) {
+    const x = card.offset;
     const tb = texts[card.key];
     if (tb) {
       const tbX = x + Math.round((CARD_WIDTH - tb.width) / 2);
@@ -270,6 +344,7 @@ async function renderCard() {
       drawDescription(x, tbY, tb.width, tb.height, card);
     }
   }
+  ctx.restore();
 }
 function getCanvasPoint(event) {
   const rect = canvas.getBoundingClientRect();
@@ -279,15 +354,22 @@ function getCanvasPoint(event) {
   };
 }
 function hitCard(point) {
-  const index = Math.floor(point.x / CARD_WIDTH);
-  if (index < 0 || index > 2) return null;
-  const card = cards[index];
-  const img = card.userChar || card.char;
-  if (!img) return null;
-  const size = getDrawSize(img, card);
-  const left = card.offset + (CARD_WIDTH - size.w) / 2 + card.x;
-  const top = (CARD_HEIGHT - size.h) / 2 + card.y;
-  return point.x >= left && point.x <= left + size.w && point.y >= top && point.y <= top + size.h ? card : null;
+  let best = null;
+  let bestDistance = Infinity;
+  for (const card of cards) {
+    const img = card.userChar || card.char;
+    if (!img) continue;
+    const size = getDrawSize(img, card);
+    const centerX = card.offset + CARD_WIDTH / 2 + card.x;
+    const centerY = CARD_HEIGHT / 2 + card.y;
+    const distance = Math.hypot(point.x - centerX, point.y - centerY);
+    const hitRadius = Math.max(size.w, size.h, CARD_WIDTH, CARD_HEIGHT) / 2;
+    if (distance <= hitRadius && distance < bestDistance) {
+      best = card;
+      bestDistance = distance;
+    }
+  }
+  return best;
 }
 canvas.addEventListener("pointerdown", (event) => {
   const point = getCanvasPoint(event);
@@ -330,7 +412,39 @@ for (const card of cards) {
     clampPosition(card);
     renderCard();
   });
+  $(`char-pos-reset-${card.key}`).addEventListener("click", () => {
+    card.x = 0;
+    card.y = 0;
+    clampPosition(card);
+    renderCard();
+  });
 }
+$("char-mode-global").addEventListener("change", () => {
+  $("char-zoom-group-global").classList.toggle("hidden", getMode() !== "manual");
+  cards.forEach(clampPosition);
+  renderCard();
+});
+$("char-crop-global").addEventListener("change", renderCard);
+$("char-zoom-out-global").addEventListener("click", () => {
+  charZoom = Math.max(0.1, Number((charZoom - 0.1).toFixed(2)));
+  $("char-zoom-level-global").value = String(Math.round(charZoom * 100));
+  cards.forEach(clampPosition);
+  renderCard();
+});
+$("char-zoom-in-global").addEventListener("click", () => {
+  charZoom = Math.min(10, Number((charZoom + 0.1).toFixed(2)));
+  $("char-zoom-level-global").value = String(Math.round(charZoom * 100));
+  cards.forEach(clampPosition);
+  renderCard();
+});
+$("char-zoom-level-global").addEventListener("input", (event) => {
+  const zoom = Number(event.target.value);
+  if (!Number.isNaN(zoom) && zoom >= 10 && zoom <= 1000) {
+    charZoom = zoom / 100;
+    cards.forEach(clampPosition);
+    renderCard();
+  }
+});
 document.querySelectorAll(".pos-btn").forEach((button) => {
   button.addEventListener("click", () => {
     const card = cards.find((item) => item.key === button.dataset.card);
