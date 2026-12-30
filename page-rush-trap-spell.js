@@ -515,7 +515,7 @@ function getCanvasCoords(event) {
 }
 
 canvas.addEventListener("pointerdown", (e) => {
-  if (!toggleCharacter.checked || !state.charImg) return;
+  if (!toggleCharacter.checked) return;
   state.isDragging = true;
   const pos = getCanvasCoords(e);
   state.dragStartX = pos.x;
