@@ -31,7 +31,7 @@ Persiapkan 2 gambar, 1 untuk background dan 1 untuk foreground character dengan 
 - [Cinzel](https://fonts.google.com/specimen/Cinzel?preview.script=Latn) -  Font yang digunakan untuk Nama Kartu, Type, ATK/DEF, dan beberapa teks lainnya.
 - [Lustria](https://fonts.google.com/specimen/Lustria?preview.script=Latn) - Font yang digunakan di teks effect/lore kartu.
 - [YGO Number Font](https://www.deviantart.com/alanmac95/art/Yugioh---Number's-Font-544970787) - font angka yang digunakan di Number Card Name di preset XYZ.
-- [Popstar](https://www.ffonts.net/popstarregular.font) - font Popstar yang digunakan di Link Monster Rating.
+- [Popstar](https://www.ffonts.net/popstarregular.font) - font Popstar yang digunakan di Link Monster Rating. Di rush monster digunakan juga untuk angka level, ATK, DEF, dan MAXIMUM ATK.
 
 ## Lainnya
 
