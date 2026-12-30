@@ -219,7 +219,10 @@ async function renderCard() {
   let maxX = CANVAS_WIDTH;
   let maxY = CANVAS_HEIGHT;
 
-  if (isUncrop) {
+  const showCharacter = $("toggle-character-global") ? $("toggle-character-global").checked : true;
+  const showDescriptor = $("toggle-descriptor-global") ? $("toggle-descriptor-global").checked : true;
+
+  if (isUncrop && showCharacter) {
     for (const card of cards) {
       const img = card.userChar || card.char;
       if (!img) continue;
@@ -269,6 +272,7 @@ async function renderCard() {
     .map((key) => cards.find((item) => item.key === key))
     .filter(Boolean);
   for (const card of charOrder) {
+    if (!showCharacter) break;
     const x = card.offset;
     const img = card.userChar || card.char;
     if (img) {
@@ -286,6 +290,7 @@ async function renderCard() {
     }
   }
   for (const card of cards) {
+    if (!showDescriptor) break;
     const x = card.offset;
     const tb = texts[card.key];
     if (tb) {
