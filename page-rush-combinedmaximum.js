@@ -149,7 +149,7 @@ function drawDescription(x, y, w, h, card) {
   ctx.fillStyle = "#111111";
   ctx.textBaseline = "top";
   ctx.textAlign = "left";
-  let fontSize = 34;
+  let fontSize = 38;
   const minFontSize = 16;
   let finalLines = [];
   let lineHeight = fontSize * 1.24;

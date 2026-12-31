@@ -254,7 +254,7 @@ function drawCardName(name, orbX) {
 
 function drawCardType(typeText, iconImg) {
   const rightX = 1077;
-  const baselineY = 270;
+  const baselineY = 266;
 
   ctx.save();
   ctx.font = '44px "TitleSmallCaps", serif';
@@ -263,7 +263,7 @@ function drawCardType(typeText, iconImg) {
 
   const openBracket = "[";
   const closeBracket = "]";
-  const iconSize = 42;
+  const iconSize = 50;
   const iconGap = 8;
 
   const openW = ctx.measureText(openBracket).width;
@@ -284,7 +284,7 @@ function drawCardType(typeText, iconImg) {
   cursorX += openW + labelW;
 
   if (iconImg) {
-    const iconY = baselineY - iconSize + 6;
+    const iconY = baselineY - iconSize + 12;
     ctx.drawImage(iconImg, cursorX + iconGap, iconY, iconSize, iconSize);
     cursorX += iconBlockW;
   }
@@ -354,10 +354,10 @@ function drawDescription(descText) {
 
   const boxX = 94;
   const boxY = 1326;
-  const maxWidth = 1012;
+  const maxWidth = 1008;
   const maxHeight = 310;
 
-  let fontSize = 36;
+  let fontSize = 38;
   let lines = [];
   let lineHeight = fontSize * 1.25;
 
@@ -457,9 +457,9 @@ async function renderCard() {
     // 4. Descriptor (Orb, Nama Kartu, Type) & 5. Text Box & Deskripsi
     if (toggleDescriptor.checked) {
       const orbX = 1010;
-      const orbY = 88;
+      const orbY = 90;
       if (orbImg) {
-        ctx.drawImage(orbImg, orbX, orbY, 106, 106);
+        ctx.drawImage(orbImg, orbX, orbY, 100, 100);
       }
       drawCardName(cardNameInput.value, orbX);
       drawCardType(preset.typeText, iconImg);
@@ -595,7 +595,7 @@ renderCard();
 
 Promise.allSettled([
   document.fonts.load('120px "TitleSmallCaps"'),
-  document.fonts.load('36px "textEffectFont"'),
+  document.fonts.load('38px "textEffectFont"'),
   document.fonts.ready,
 ]).then(() => {
   renderCard();

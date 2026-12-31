@@ -390,12 +390,12 @@ function drawStars(img, count, alignRight) {
   if (alignRight) {
     const startX = rightEdge - clamped * size - (clamped - 1) * gap;
     for (let i = 0; i < clamped; i++) {
-      ctx.drawImage(img, startX + i * (size + gap), 210, size, size);
+      ctx.drawImage(img, startX + i * (size + gap), 222, size, size);
     }
   } else {
     const startX = leftEdge;
     for (let i = 0; i < clamped; i++) {
-      ctx.drawImage(img, startX + i * (size + gap), 210, size, size);
+      ctx.drawImage(img, startX + i * (size + gap), 222, size, size);
     }
   }
 }
@@ -469,7 +469,7 @@ function drawJustifiedLines(lines, x, y, maxWidth, lineHeight, bottomLimit) {
 
 function drawMonsterTextBoxContent(preset, linkCount) {
   const boxX = 94;
-  const maxWidth = 1012;
+  const maxWidth = 1008;
 
   // 1. Spesies (56px TitleSmallCaps)
   const speciesText = buildSpeciesText(preset);
@@ -489,7 +489,7 @@ function drawMonsterTextBoxContent(preset, linkCount) {
     const descY = 1380;
     const maxDescHeight = 200;
     const fontPrefix = preset.descItalic ? "italic " : "";
-    let fontSize = 34;
+    let fontSize = 36;
     let lines = [];
     let lineHeight = fontSize * 1.22;
 
@@ -624,9 +624,9 @@ async function renderCard() {
     // 4 & 5. Descriptor & Deskripsi
     if (toggleDescriptor.checked) {
       const orbX = 1010;
-      const orbY = 88;
+      const orbY = 90;
       if (orbImg) {
-        ctx.drawImage(orbImg, orbX, orbY, 106, 106);
+        ctx.drawImage(orbImg, orbX, orbY, 100, 100);
       }
       drawCardName(cardNameInput.value, orbX);
 
@@ -800,8 +800,8 @@ renderCard();
 Promise.allSettled([
   document.fonts.load('120px "TitleSmallCaps"'),
   document.fonts.load('120px "YugiohNumbers"'),
-  document.fonts.load('36px "textEffectFont"'),
-  document.fonts.load('italic 36px "textEffectFont"'),
+  document.fonts.load('38px "textEffectFont"'),
+  document.fonts.load('italic 38px "textEffectFont"'),
   document.fonts.load('47px "Popstar"'),
   document.fonts.ready,
 ]).then(() => {

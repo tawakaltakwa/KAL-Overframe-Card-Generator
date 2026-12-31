@@ -5,13 +5,13 @@ const PRESETS = {
   spell: {
     frame: "gambar/rush/fr-rush-spell.png",
     textbox: "gambar/rush/tb-rush-spell.png",
-    orb: "gambar/orb-spell.png",
+    orb: "gambar/SPELL.svg",
     speciesBase: "Spell Card",
   },
   trap: {
     frame: "gambar/rush/fr-rush-trap.png",
     textbox: "gambar/rush/tb-rush-trap.png",
-    orb: "gambar/orb-trap.png",
+    orb: "gambar/TRAP.svg",
     speciesBase: "Trap Card",
   },
 };
@@ -355,7 +355,7 @@ function drawRushDescription(tbX, tbY, tbW, tbH, reqText, effectText) {
   ctx.textAlign = "left";
   ctx.fillStyle = "#111111";
 
-  let fontSize = 34;
+  let fontSize = 38;
   const minFontSize = 16;
   let finalLines = [];
   let lineHeight = fontSize * 1.24;

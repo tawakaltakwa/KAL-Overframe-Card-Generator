@@ -441,7 +441,7 @@ function drawRushMonsterDescription(tbX, tbY, tbW, tbH, presetKey) {
   ctx.fillStyle = "#111111";
 
   const fontStyle = isNormal ? "italic " : "";
-  let fontSize = 34;
+  let fontSize = 38;
   const minFontSize = 16;
   let finalLines = [];
   let lineHeight = fontSize * 1.24;
