@@ -502,7 +502,12 @@ document.querySelectorAll(".pos-btn").forEach((button) => {
 });
 $("download-btn").addEventListener("click", () => {
   const link = document.createElement("a");
-  link.download = "rush-combined-maximum.png";
+  const centerName = ($("name-c") ? $("name-c").value : "")
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9-_]+/g, "-")
+    .replace(/^-|-$/g, "");
+  link.download = `${centerName || "rush-combined-maximum"}.png`;
   link.href = canvas.toDataURL("image/png");
   link.click();
 });
