@@ -255,9 +255,9 @@ function drawCardName(name, orbX) {
   ctx.translate(startX, baselineY);
   ctx.scale(scaleX, 1);
   drawOutlinedText(text, 0, 0, {
-    lineWidth: isGeneric ? 0 : 10,
+    lineWidth: isGeneric ? 6 : 10,
     shadowBlur: isGeneric ? 0 : 12,
-    ...(isGeneric ? { stroke: "transparent", shadowColor: "transparent" } : {}),
+    ...(isGeneric ? { stroke: "#000000", shadowColor: "transparent" } : {}),
   });
   ctx.restore();
 }
