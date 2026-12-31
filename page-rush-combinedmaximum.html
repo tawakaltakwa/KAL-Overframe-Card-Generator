@@ -262,9 +262,19 @@
             </label>
           </div>
           <div class="form-group">
+            <label for="frame-mode-global">Pilihan Frame</label>
+            <select id="frame-mode-global">
+              <option value="default" selected>1. Default</option>
+              <option value="partial-fade">2. Partial Fade</option>
+              <option value="open-neighbor">3. Open Neighbor</option>
+            </select>
+          </div>
+          <div class="form-group">
             <label for="bg-upload">Background (3600 &times; 1750)</label>
             <div class="file-row">
               <input id="bg-upload" type="file" accept="image/*" />
+            </div>
+            <div class="file-row">
               <button id="bg-reset" class="btn-secondary" type="button">Reset</button>
             </div>
           </div>

@@ -198,7 +198,25 @@ if (bgModeEl) {
 
 async function renderCard() {
   const background = customBgImg || (await loadImage("gambar/rush/langit-bg.png"));
-  const frame = await loadImage("gambar/rush/fr-rush-effect.png");
+  const frameMode = $("frame-mode-global") ? $("frame-mode-global").value : "default";
+  const frames =
+    frameMode === "partial-fade"
+      ? {
+          l: await loadImage("gambar/rush/fr-rush-max-fade1-l.png"),
+          c: await loadImage("gambar/rush/fr-rush-max-fade1-c.png"),
+          r: await loadImage("gambar/rush/fr-rush-max-fade1-r.png"),
+        }
+      : frameMode === "open-neighbor"
+        ? {
+            l: await loadImage("gambar/rush/fr-rush-max-open1-l.png"),
+            c: await loadImage("gambar/rush/fr-rush-max-open1-c.png"),
+            r: await loadImage("gambar/rush/fr-rush-max-open1-r.png"),
+          }
+        : {
+            l: await loadImage("gambar/rush/fr-rush-effect.png"),
+            c: await loadImage("gambar/rush/fr-rush-effect.png"),
+            r: await loadImage("gambar/rush/fr-rush-effect.png"),
+          };
   const texts = { l: await loadImage("gambar/rush/tb-rush-effect.png"), c: await loadImage("gambar/rush/tb-rush-maximum.png"), r: await loadImage("gambar/rush/tb-rush-effect.png") };
   const defaultChars = {
     l: await loadImage("gambar/rush/kalari-l.webp"),
@@ -266,6 +284,7 @@ async function renderCard() {
   }
   else { ctx.fillStyle = "#111318"; ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT); }
   for (const card of cards) {
+    const frame = frames[card.key];
     if (frame) ctx.drawImage(frame, card.offset, 0, CARD_WIDTH, CARD_HEIGHT);
   }
   const charOrder = ["l", "r", "c"]
