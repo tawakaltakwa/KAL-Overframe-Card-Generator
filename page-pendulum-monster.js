@@ -5,6 +5,7 @@ const PENDULUM_PRESETS = {
   normal: {
     frame: "gambar/fr-m-pendulum-normal-half.png",
     frameGeneric: "gambar/fr-generic-pendulum-normal.png",
+    frameTransparent: "gambar/fr-g-pendulum-tr-normal.png",
     speciesEffect: "Normal",
     speciesExtra: "",
     showLevel: true,
@@ -16,6 +17,7 @@ const PENDULUM_PRESETS = {
   effect: {
     frame: "gambar/fr-m-pendulum-effect-half.png",
     frameGeneric: "gambar/fr-generic-pendulum-effect.png",
+    frameTransparent: "gambar/fr-g-pendulum-tr-effect.png",
     speciesEffect: "Effect",
     speciesExtra: "",
     showLevel: true,
@@ -26,6 +28,7 @@ const PENDULUM_PRESETS = {
   fusion: {
     frame: "gambar/fr-m-pendulum-fusion-half.png",
     frameGeneric: "gambar/fr-generic-pendulum-fusion.png",
+    frameTransparent: "gambar/fr-g-pendulum-tr-fusion.png",
     speciesEffect: "",
     speciesExtra: "Fusion",
     showLevel: true,
@@ -36,6 +39,7 @@ const PENDULUM_PRESETS = {
   synchro: {
     frame: "gambar/fr-m-pendulum-synchro-half.png",
     frameGeneric: "gambar/fr-generic-pendulum-synchro.png",
+    frameTransparent: "gambar/fr-g-pendulum-tr-synchro.png",
     speciesEffect: "",
     speciesExtra: "Synchro",
     showLevel: true,
@@ -46,6 +50,7 @@ const PENDULUM_PRESETS = {
   xyz: {
     frame: "gambar/fr-m-pendulum-xyz-half.png",
     frameGeneric: "gambar/fr-generic-pendulum-xyz.png",
+    frameTransparent: "gambar/fr-generic-pendulum-xyz.png",
     speciesEffect: "",
     speciesExtra: "XYZ",
     showLevel: false,
@@ -58,6 +63,7 @@ const PENDULUM_PRESETS = {
   ritual: {
     frame: "gambar/fr-m-pendulum-ritual-half.png",
     frameGeneric: "gambar/fr-generic-pendulum-ritual.png",
+    frameTransparent: "gambar/fr-g-pendulum-tr-ritual.png",
     speciesEffect: "",
     speciesExtra: "Ritual",
     showLevel: true,
@@ -68,6 +74,7 @@ const PENDULUM_PRESETS = {
   link: {
     frame: "gambar/fr-m-pendulum-link-half.png",
     frameGeneric: "gambar/fr-generic-pendulum-link.png",
+    frameTransparent: "gambar/fr-g-pendulum-tr-link.png",
     speciesEffect: "",
     speciesExtra: "Link",
     showLevel: false,
@@ -381,16 +388,17 @@ function drawCardName(name, orbX) {
 
   if (!isXyzNumber && !text) return;
 
-  const startX = 84;
+  const startX = 90;
   const baselineY = 164;
   const maxWidth = orbX - 24 - startX;
-  const isGeneric = frameStyleSelect.value === "generic";
+  const frameStyle = frameStyleSelect.value;
+  const isGeneric = frameStyle === "generic" || frameStyle === "generic-transparent";
   const nameStyle = {
     fill: "#000000",
-    stroke: isGeneric ? "transparent" : "#ffffff",
-    lineWidth: isGeneric ? 0 : 10,
-    shadowBlur: isGeneric ? 0 : 12,
-    shadowColor: isGeneric ? "transparent" : "rgba(255, 255, 255, 0.9)",
+    stroke: "#ffffff",
+    lineWidth: 6,
+    shadowBlur: 12,
+    shadowColor: "rgba(255, 255, 255, 0.9)",
   };
 
   ctx.save();
@@ -663,8 +671,13 @@ async function renderCard() {
     linkCountLabel.textContent = `LINK-${activeArrows.length}`;
   }
 
-  const isGeneric = frameStyleSelect.value === "generic";
-  const frameSrc = isGeneric ? preset.frameGeneric : preset.frame;
+  const frameStyle = frameStyleSelect.value;
+  const isGeneric = frameStyle === "generic" || frameStyle === "generic-transparent";
+  const frameSrc = frameStyle === "generic-transparent"
+    ? preset.frameTransparent
+    : isGeneric
+      ? preset.frameGeneric
+      : preset.frame;
   const textBoxSrc = isGeneric ? layout.srcGeneric : layout.src;
 
   try {

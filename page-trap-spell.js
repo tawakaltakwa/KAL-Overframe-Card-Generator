@@ -5,6 +5,7 @@ const PRESETS = {
   "normal-spell": {
     frame: "gambar/fr-spell-half.png",
     frameGeneric: "gambar/fr-generic-spell.png",
+    frameTransparent: "gambar/fr-g-tr-spell.png",
     orb: "gambar/SPELL.svg",
     typeText: "Spell Card",
     icon: null,
@@ -12,6 +13,7 @@ const PRESETS = {
   "ritual-spell": {
     frame: "gambar/fr-spell-half.png",
     frameGeneric: "gambar/fr-generic-spell.png",
+    frameTransparent: "gambar/fr-g-tr-spell.png",
     orb: "gambar/SPELL.svg",
     typeText: "Spell Card",
     icon: "gambar/type-st-ritual.png",
@@ -19,6 +21,7 @@ const PRESETS = {
   "equip-spell": {
     frame: "gambar/fr-spell-half.png",
     frameGeneric: "gambar/fr-generic-spell.png",
+    frameTransparent: "gambar/fr-g-tr-spell.png",
     orb: "gambar/SPELL.svg",
     typeText: "Spell Card",
     icon: "gambar/type-st-equip.png",
@@ -26,6 +29,7 @@ const PRESETS = {
   "continuous-spell": {
     frame: "gambar/fr-spell-half.png",
     frameGeneric: "gambar/fr-generic-spell.png",
+    frameTransparent: "gambar/fr-g-tr-spell.png",
     orb: "gambar/SPELL.svg",
     typeText: "Spell Card",
     icon: "gambar/type-st-continuous.png",
@@ -33,6 +37,7 @@ const PRESETS = {
   "quickplay-spell": {
     frame: "gambar/fr-spell-half.png",
     frameGeneric: "gambar/fr-generic-spell.png",
+    frameTransparent: "gambar/fr-g-tr-spell.png",
     orb: "gambar/SPELL.svg",
     typeText: "Spell Card",
     icon: "gambar/type-st-quickplay.png",
@@ -40,6 +45,7 @@ const PRESETS = {
   "field-spell": {
     frame: "gambar/fr-spell-half.png",
     frameGeneric: "gambar/fr-generic-spell.png",
+    frameTransparent: "gambar/fr-g-tr-spell.png",
     orb: "gambar/SPELL.svg",
     typeText: "Spell Card",
     icon: "gambar/type-st-field.png",
@@ -47,6 +53,7 @@ const PRESETS = {
   "normal-trap": {
     frame: "gambar/fr-trap-half.png",
     frameGeneric: "gambar/fr-generic-trap.png",
+    frameTransparent: "gambar/fr-g-tr-trap.png",
     orb: "gambar/TRAP.svg",
     typeText: "Trap Card",
     icon: null,
@@ -54,6 +61,7 @@ const PRESETS = {
   "continuous-trap": {
     frame: "gambar/fr-trap-half.png",
     frameGeneric: "gambar/fr-generic-trap.png",
+    frameTransparent: "gambar/fr-g-tr-trap.png",
     orb: "gambar/TRAP.svg",
     typeText: "Trap Card",
     icon: "gambar/type-st-continuous.png",
@@ -61,6 +69,7 @@ const PRESETS = {
   "counter-trap": {
     frame: "gambar/fr-trap-half.png",
     frameGeneric: "gambar/fr-generic-trap.png",
+    frameTransparent: "gambar/fr-g-tr-trap.png",
     orb: "gambar/TRAP.svg",
     typeText: "Trap Card",
     icon: "gambar/type-st-counter.png",
@@ -228,11 +237,12 @@ function drawCardName(name, orbX) {
   const text = (name || "").trim();
   if (!text) return;
 
-  const startX = 84;
+  const startX = 90;
   const baselineY = 164;
   const maxWidth = orbX - 24 - startX;
 
-  const isGeneric = frameStyleSelect.value === "generic";
+  const frameStyle = frameStyleSelect.value;
+  const isGeneric = frameStyle === "generic" || frameStyle === "generic-transparent";
 
   ctx.save();
   ctx.font = `${isGeneric ? "bold " : ""}74px "TitleSmallCaps", serif`;
@@ -394,8 +404,13 @@ async function renderCard() {
   charZoomLevel.value = String(Math.round(charZoom * 100));
   charShadowGroup.classList.toggle("hidden", !toggleCharShadow.checked);
 
-  const isGeneric = frameStyleSelect.value === "generic";
-  const frameSrc = isGeneric ? preset.frameGeneric : preset.frame;
+  const frameStyle = frameStyleSelect.value;
+  const isGeneric = frameStyle === "generic" || frameStyle === "generic-transparent";
+  const frameSrc = frameStyle === "generic-transparent"
+    ? preset.frameTransparent
+    : isGeneric
+      ? preset.frameGeneric
+      : preset.frame;
   const textBoxSrc = isGeneric ? "gambar/text-box-generic.png" : "gambar/text-box.png";
 
   try {

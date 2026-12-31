@@ -5,6 +5,7 @@ const MONSTER_PRESETS = {
   normal: {
     frame: "gambar/fr-m-normal-half.png",
     frameGeneric: "gambar/fr-generic-normal.png",
+    frameTransparent: "gambar/fr-g-tr-normal.png",
     speciesEffect: "Normal",
     speciesExtra: "",
     showLevel: true,
@@ -18,6 +19,7 @@ const MONSTER_PRESETS = {
   effect: {
     frame: "gambar/fr-m-effect-half.png",
     frameGeneric: "gambar/fr-generic-effect.png",
+    frameTransparent: "gambar/fr-g-tr-effect.png",
     speciesEffect: "Effect",
     speciesExtra: "",
     showLevel: true,
@@ -30,6 +32,7 @@ const MONSTER_PRESETS = {
   token: {
     frame: "gambar/fr-m-token-half.png",
     frameGeneric: "gambar/fr-generic-token.png",
+    frameTransparent: "gambar/fr-g-tr-token.png",
     speciesEffect: "",
     speciesExtra: "Token",
     showLevel: true,
@@ -42,6 +45,7 @@ const MONSTER_PRESETS = {
   ritual: {
     frame: "gambar/fr-m-ritual-half.png",
     frameGeneric: "gambar/fr-generic-ritual.png",
+    frameTransparent: "gambar/fr-g-tr-ritual.png",
     speciesEffect: "",
     speciesExtra: "Ritual",
     showLevel: true,
@@ -54,6 +58,7 @@ const MONSTER_PRESETS = {
   fusion: {
     frame: "gambar/fr-m-fusion-half.png",
     frameGeneric: "gambar/fr-generic-fusion.png",
+    frameTransparent: "gambar/fr-g-tr-fusion.png",
     speciesEffect: "",
     speciesExtra: "Fusion",
     showLevel: true,
@@ -66,6 +71,7 @@ const MONSTER_PRESETS = {
   synchro: {
     frame: "gambar/fr-m-synchro-half.png",
     frameGeneric: "gambar/fr-generic-synchro.png",
+    frameTransparent: "gambar/fr-g-tr-synchro.png",
     speciesEffect: "",
     speciesExtra: "Synchro",
     showLevel: true,
@@ -78,6 +84,7 @@ const MONSTER_PRESETS = {
   xyz: {
     frame: "gambar/fr-m-xyz-half.png",
     frameGeneric: "gambar/fr-generic-xyz.png",
+    frameTransparent: "gambar/fr-g-tr-xyz.png",
     speciesEffect: "",
     speciesExtra: "XYZ",
     showLevel: false,
@@ -92,6 +99,7 @@ const MONSTER_PRESETS = {
   link: {
     frame: "gambar/fr-m-link-half.png",
     frameGeneric: "gambar/fr-generic-link.png",
+    frameTransparent: "gambar/fr-g-tr-link.png",
     speciesEffect: "",
     speciesExtra: "Link",
     showLevel: false,
@@ -318,16 +326,17 @@ function drawCardName(name, orbX) {
 
   if (!isXyzNumber && !text) return;
 
-  const startX = 84;
+  const startX = 90;
   const baselineY = 164;
   const maxWidth = orbX - 24 - startX;
-  const isGeneric = frameStyleSelect.value === "generic";
+  const frameStyle = frameStyleSelect.value;
+  const isGeneric = frameStyle === "generic" || frameStyle === "generic-transparent";
   const nameStyle = {
     fill: "#000000",
-    stroke: isGeneric ? "transparent" : "#ffffff",
-    lineWidth: isGeneric ? 0 : 10,
-    shadowBlur: isGeneric ? 0 : 12,
-    shadowColor: isGeneric ? "transparent" : "rgba(255, 255, 255, 0.9)",
+    stroke: "#ffffff",
+    lineWidth: 6,
+    shadowBlur: 12,
+    shadowColor: "rgba(255, 255, 255, 0.9)",
   };
 
   ctx.save();
@@ -557,8 +566,13 @@ async function renderCard() {
     linkCountLabel.textContent = `LINK-${activeArrows.length}`;
   }
 
-  const isGeneric = frameStyleSelect.value === "generic";
-  const frameSrc = isGeneric ? preset.frameGeneric : preset.frame;
+  const frameStyle = frameStyleSelect.value;
+  const isGeneric = frameStyle === "generic" || frameStyle === "generic-transparent";
+  const frameSrc = frameStyle === "generic-transparent"
+    ? preset.frameTransparent
+    : isGeneric
+      ? preset.frameGeneric
+      : preset.frame;
   const textBoxSrc = isGeneric ? "gambar/text-box-generic-lined.png" : "gambar/text-box-lined.png";
 
   try {
