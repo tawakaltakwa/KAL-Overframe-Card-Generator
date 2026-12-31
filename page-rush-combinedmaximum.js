@@ -275,6 +275,10 @@ async function renderCard() {
   ctx.clearRect(0, 0, outW, outH);
   ctx.save();
   ctx.translate(-minX, -minY);
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
+  ctx.clip();
   if (background) {
     if (bgModeEl && bgModeEl.value === "cover") {
       drawCover(background, 0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
@@ -283,6 +287,7 @@ async function renderCard() {
     }
   }
   else { ctx.fillStyle = "#111318"; ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT); }
+  ctx.restore();
   for (const card of cards) {
     const frame = frames[card.key];
     if (frame) ctx.drawImage(frame, card.offset, 0, CARD_WIDTH, CARD_HEIGHT);
@@ -303,6 +308,12 @@ async function renderCard() {
         ctx.beginPath();
         ctx.rect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
         ctx.clip();
+      }
+      if ($("toggle-char-shadow-global") && $("toggle-char-shadow-global").checked) {
+        ctx.shadowColor = $("char-shadow-color-global") ? $("char-shadow-color-global").value : "#00ffff";
+        ctx.shadowBlur = 50;
+        ctx.shadowOffsetX = 0;
+        ctx.shadowOffsetY = 0;
       }
       ctx.drawImage(img, drawX, drawY, size.w, size.h);
       ctx.restore();
@@ -449,6 +460,17 @@ $("char-mode-global").addEventListener("change", () => {
   renderCard();
 });
 $("char-crop-global").addEventListener("change", renderCard);
+if ($("toggle-char-shadow-global")) {
+  $("toggle-char-shadow-global").addEventListener("change", () => {
+    if ($("char-shadow-group-global")) {
+      $("char-shadow-group-global").classList.toggle("hidden", !$("toggle-char-shadow-global").checked);
+    }
+    renderCard();
+  });
+}
+if ($("char-shadow-color-global")) {
+  $("char-shadow-color-global").addEventListener("change", renderCard);
+}
 $("char-zoom-out-global").addEventListener("click", () => {
   charZoom = Math.max(0.1, Number((charZoom - 0.1).toFixed(2)));
   $("char-zoom-level-global").value = String(Math.round(charZoom * 100));
