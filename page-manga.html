@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yu-Gi-Oh! Manga Card Generator</title>
+  <link rel="stylesheet" href="style.css?v=2" />
+</head>
+
+<body class="app-page">
+  <div class="app-layout">
+    <aside class="controls-panel">
+      <header class="panel-header">
+        <a href="index.html" class="back-link">&larr; Main Menu</a>
+        <h1>Manga Card Generator</h1>
+        <p>(1200 &times; 1750)</p>
+      </header>
+
+      <form id="card-form" class="controls-form" onsubmit="return false;">
+        <div class="form-group">
+          <label for="preset-select">Preset Kartu</label>
+          <select id="preset-select">
+            <option value="normal" selected>1. Normal Monster</option>
+            <option value="effect">2. Effect Monster</option>
+            <option value="spell">3. Spell Card</option>
+            <option value="trap">4. Trap Card</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="card-name">Nama Kartu</label>
+          <input type="text" id="card-name" value="Wasindri" placeholder="Masukkan nama kartu..." />
+        </div>
+
+        <div class="form-group" id="level-group">
+          <label for="level-input">Level (1 - 12)</label>
+          <input type="number" id="level-input" min="1" max="12" value="4" style="width: 80px; text-align: center;" />
+        </div>
+
+        <div class="form-group" id="atk-group">
+          <label for="atk-input">ATK</label>
+          <input type="text" id="atk-input" maxlength="5" value="2000" placeholder="Contoh: 2500" />
+        </div>
+
+        <div class="form-group" id="def-group">
+          <label for="def-input">DEF</label>
+          <input type="text" id="def-input" maxlength="5" value="1800" placeholder="Contoh: 2000" />
+        </div>
+
+        <div class="form-group" id="effect-group">
+          <label for="card-effect">Deskripsi Effect</label>
+          <textarea id="card-effect" rows="4"
+            placeholder="Masukkan deskripsi effect...">Target 1 card and destroy it.</textarea>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="form-group">
+          <label for="bg-color">Background</label>
+          <select id="bg-color">
+            <option value="white" selected>Putih</option>
+            <option value="black">Hitam</option>
+            <option value="gray">Abu-abu</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="char-upload">Character</label>
+          <label class="checkbox-label" for="toggle-character">
+            <input type="checkbox" id="toggle-character" checked />
+            <span>Tampilkan Character</span>
+          </label>
+          <div class="file-row">
+            <input type="file" id="char-upload" accept="image/*" />
+            <button type="button" id="char-reset" class="btn-secondary">Reset</button>
+          </div>
+          <label class="checkbox-label" for="char-grayscale">
+            <input type="checkbox" id="char-grayscale" checked />
+            <span>Character Hitam-Putih</span>
+          </label>
+          <p class="helper-text">
+            Posisi karakter dapat diatur dengan drag mouse langsung pada preview, atau menggunakan tombol panah di
+            bawah.
+          </p>
+          <div class="pos-controls">
+            <button type="button" class="btn-secondary pos-btn" data-dx="0" data-dy="-20"
+              title="Geser Atas">&#9650;</button>
+            <div class="pos-row">
+              <button type="button" class="btn-secondary pos-btn" data-dx="-20" data-dy="0"
+                title="Geser Kiri">&#9664;</button>
+              <button type="button" id="char-pos-reset" class="btn-secondary pos-reset-btn"
+                title="Reset Posisi">Center</button>
+              <button type="button" class="btn-secondary pos-btn" data-dx="20" data-dy="0"
+                title="Geser Kanan">&#9654;</button>
+            </div>
+            <button type="button" class="btn-secondary pos-btn" data-dx="0" data-dy="20"
+              title="Geser Bawah">&#9660;</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="char-mode">Ukuran / Mode Character</label>
+          <select id="char-mode">
+            <option value="generic" selected>Fit generic space: Paskan ke area gambar (default)</option>
+            <option value="original">Original: Seadanya (ukuran asli, crop jika berlebih)</option>
+            <option value="fit">Fit: Paskan tanpa stretch (proporsional)</option>
+            <option value="cover">Cover: Paskan lebar/tinggi, lebihnya di-crop</option>
+            <option value="stretch">Stretch: Stretch ke ukuran kartu (1200 &times; 1750)</option>
+            <option value="manual">Manual Zoom</option>
+          </select>
+        </div>
+
+        <div class="form-group hidden" id="char-zoom-group">
+          <label>Zoom Manual</label>
+          <div class="zoom-controls">
+            <button type="button" id="char-zoom-out" class="btn-secondary zoom-btn" title="Zoom Out">&#8722;</button>
+            <div class="zoom-level-wrap">
+              <input type="number" id="char-zoom-level" class="zoom-level-input" min="10" max="1000" step="1"
+                value="100" />
+              <span>%</span>
+            </div>
+            <button type="button" id="char-zoom-in" class="btn-secondary zoom-btn" title="Zoom In">+</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="char-crop">Batas Kanvas Character</label>
+          <select id="char-crop">
+            <option value="crop" selected>Crop sesuai area gambar</option>
+            <option value="uncrop-window">Tanpa crop (kelebihan karakter ikut tercetak)</option>
+            <option value="uncrop-canvas">Tanpa crop (canvas melebar di luar kartu)</option>
+          </select>
+        </div>
+
+        <div class="actions">
+          <button type="button" id="generate-btn" class="btn-primary">
+            Generate &amp; Download PNG
+          </button>
+        </div>
+      </form>
+    </aside>
+
+    <main class="preview-panel">
+      <div class="preview-wrapper">
+        <canvas id="card-canvas" width="1200" height="1750"></canvas>
+      </div>
+    </main>
+  </div>
+
+  <script src="page-manga.js?v=4"></script>
+</body>
+
+</html>
