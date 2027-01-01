@@ -29,7 +29,6 @@ const defInput = document.getElementById("def-input");
 const effectGroup = document.getElementById("effect-group");
 const cardEffectInput = document.getElementById("card-effect");
 const bgColorSelect = document.getElementById("bg-color");
-const toggleCharacter = document.getElementById("toggle-character");
 const charGrayscale = document.getElementById("char-grayscale");
 const charUpload = document.getElementById("char-upload");
 const charReset = document.getElementById("char-reset");
@@ -388,7 +387,7 @@ async function renderCard() {
   charZoomGroup.classList.toggle("hidden", charModeSelect.value !== "manual");
   charZoomLevel.value = String(Math.round(charZoom * 100));
 
-  const charRect = toggleCharacter.checked ? getCharacterRect(charImg) : null;
+  const charRect = getCharacterRect(charImg);
   const expandCanvas = charCropSelect.value === "uncrop-canvas" && charRect;
 
   let minX = 0;
@@ -471,7 +470,6 @@ posButtons.forEach((btn) => {
 });
 
 canvas.addEventListener("pointerdown", (e) => {
-  if (!toggleCharacter.checked) return;
   isDraggingChar = true;
   dragStartX = e.clientX;
   dragStartY = e.clientY;
@@ -532,7 +530,6 @@ presetSelect.addEventListener("change", () => {
   defInput,
   cardEffectInput,
   bgColorSelect,
-  toggleCharacter,
   charGrayscale,
   charModeSelect,
   charCropSelect,
