@@ -274,7 +274,7 @@ input[type="file"] {
   padding: 14px;
   border: 1px solid #363d4f;
   border-radius: 10px;
-  background: #12151d;
+  background: #000000;
 }
 
 .combined-card-input h2 {
@@ -500,6 +500,11 @@ input[type="file"] {
   text-decoration: none;
   color: #e6e8ef;
   transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.menu-card:hover {
+  background: #000000;
+  color: #ffffff;
 }
 
 .menu-card:hover:not(.menu-card-disabled) {
