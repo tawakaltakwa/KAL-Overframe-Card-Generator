@@ -24,11 +24,11 @@ Untuk Rush Duel Combined Maximum menggunakan 1 background dan 3 foreground karak
 
 ## Bagaimana Ini Dibuat?
 
-- Kebanyakan icon seperti <img src="gambar/anime/st-continuous.png" height="20"> dan sebagainya di ambil dari [Yu-Gi-Oh! Wiki Fandom](https://yugioh.fandom.com/wiki/Continuous_Spell_Card), ada yang langsung dipakai dan ada yang diedit dulu.
+- Icon seperti <img src="gambar/LIGHT.svg" height="20"> <img src="gambar/DARK.svg" height="20"> <img src="gambar/WATER.svg" height="20"> <img src="gambar/FIRE.svg" height="20"> <img src="gambar/EARTH.svg" height="20"> <img src="gambar/WIND.svg" height="20">  <img src="gambar/CG_Star.svg" height="20"> <img src="gambar/Rank_Star.svg" height="20"> di ambil dari [Yu-Gi-Oh! Wiki Fandom](https://yugipedia.com/wiki/File:DARK.svg).
 - Latar Kartu tekstur polos di generate menggunakan gemini AI, kemudian di edit menggunakan GIMP untuk membuat lubang kotak tengah atau penyesuaian lain.
-- Frame textbox hasil crop dari gambar random di web, di upscale terlebih dahulu.
+- Frame textbox hasil crop dari screenshot Master Duel dan beberapa gambar random di web, di upscale terlebih dahulu.
 - Saya hanya punya konsep, kebanyakan kode di generate di Antigravity, sebagian kecil saya coba di generate di Devin.
-- Ukuran dan Koordinat penempatan komponen seperti teks atau icon yang agak rancu apalagi itu pendulum yang lebih banyak komponennya kacau banget (makanya dipisah jadi page Monster dan Monster Pendulum), saya coba edit manual agar terlihat lebih pantas. Dan Ternyata Combined Maximum Rush Duel lebih rancu/ngaco dari pendulum.
+- Ukuran dan Koordinat penempatan komponen seperti teks atau icon yang agak rancu saya coba edit manual agar terlihat lebih pantas.
 - [Cinzel](https://fonts.google.com/specimen/Cinzel?preview.script=Latn) -  Font yang digunakan untuk Nama Kartu, Type, ATK/DEF, dan beberapa teks lainnya.
 - [Lustria](https://fonts.google.com/specimen/Lustria?preview.script=Latn) - Font yang digunakan di teks effect/lore kartu.
 - [YGO Number Font](https://www.deviantart.com/alanmac95/art/Yugioh---Number's-Font-544970787) - font angka yang digunakan di Number Card Name di preset XYZ.

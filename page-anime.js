@@ -4,8 +4,8 @@ const DEFAULT_BG = "hutan2.png";
 const DEFAULT_CHAR = "anglingdharma1.webp";
 const BATTLESTAT_BG = "gambar/anime/bg-battlestat.png";
 const PENDULUM_SCALE_BG = "gambar/anime/pendulum-scale.png";
-const LEVEL_ICON = "gambar/level.png";
-const RANK_ICON = "gambar/rank.png";
+const LEVEL_ICON = "gambar/CG_Star.svg";
+const RANK_ICON = "gambar/Rank_Star.svg";
 
 const SPELL_ICONS = {
   normal: null,

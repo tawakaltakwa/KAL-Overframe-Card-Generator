@@ -700,8 +700,8 @@ async function renderCard() {
       loadImage(textBoxSrc),
       loadImage("gambar/scale-kiri.png"),
       loadImage("gambar/scale-kanan.png"),
-      preset.showLevel ? loadImage("gambar/level.png") : Promise.resolve(null),
-      preset.showRank ? loadImage("gambar/rank.png") : Promise.resolve(null),
+      preset.showLevel ? loadImage("gambar/CG_Star.svg") : Promise.resolve(null),
+      preset.showRank ? loadImage("gambar/Rank_Star.svg") : Promise.resolve(null),
       ...(preset.showLink
         ? activeArrows.map((key) => loadImage(LINK_ARROW_POSITIONS[key].src))
         : []),

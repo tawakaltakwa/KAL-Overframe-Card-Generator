@@ -196,21 +196,37 @@ function drawCardName() {
 }
 
 const STAR_BORDER = 4;
+const CHAR_BORDER = 2;
 const silhouetteCache = new Map();
 
-function getSilhouette(img) {
+function getSilhouette(img, color = "#ffffff") {
   if (!img) return null;
-  if (silhouetteCache.has(img)) return silhouetteCache.get(img);
+  const cacheKey = `${color}:${img.src || img}`;
+  if (silhouetteCache.has(cacheKey)) return silhouetteCache.get(cacheKey);
   const c = document.createElement("canvas");
   c.width = img.naturalWidth || img.width;
   c.height = img.naturalHeight || img.height;
   const cctx = c.getContext("2d");
   cctx.drawImage(img, 0, 0);
   cctx.globalCompositeOperation = "source-in";
-  cctx.fillStyle = "#ffffff";
+  cctx.fillStyle = color;
   cctx.fillRect(0, 0, c.width, c.height);
-  silhouetteCache.set(img, c);
+  silhouetteCache.set(cacheKey, c);
   return c;
+}
+
+function drawImageWithBorder(img, x, y, w, h, border, color = "#ffffff") {
+  const sil = getSilhouette(img, color);
+  if (sil && border > 0) {
+    for (const ox of [-border, 0, border]) {
+      for (const oy of [-border, 0, border]) {
+        if (ox !== 0 || oy !== 0) {
+          ctx.drawImage(sil, x + ox, y + oy, w, h);
+        }
+      }
+    }
+  }
+  ctx.drawImage(img, x, y, w, h);
 }
 
 function drawStars(img, count, alignRight) {
@@ -223,23 +239,8 @@ function drawStars(img, count, alignRight) {
   const startX = alignRight
     ? rightEdge - clamped * size - (clamped - 1) * gap
     : leftEdge;
-  const sil = getSilhouette(img);
-  const b = STAR_BORDER;
-  const offsets = [];
-  for (const ox of [-b, 0, b]) {
-    for (const oy of [-b, 0, b]) {
-      if (ox !== 0 || oy !== 0) offsets.push([ox, oy]);
-    }
-  }
   for (let i = 0; i < clamped; i++) {
-    const sx = startX + i * (size + gap);
-    const sy = 222;
-    if (sil) {
-      offsets.forEach(([ox, oy]) => {
-        ctx.drawImage(sil, sx + ox, sy + oy, size, size);
-      });
-    }
-    ctx.drawImage(img, sx, sy, size, size);
+    drawImageWithBorder(img, startX + i * (size + gap), 222, size, size, STAR_BORDER);
   }
 }
 
@@ -425,7 +426,15 @@ async function renderCard() {
       ctx.clip();
     }
     if (charGrayscale.checked) ctx.filter = "grayscale(1)";
-    ctx.drawImage(charImg, charRect.x, charRect.y, charRect.w, charRect.h);
+    drawImageWithBorder(
+      charImg,
+      charRect.x,
+      charRect.y,
+      charRect.w,
+      charRect.h,
+      CHAR_BORDER,
+      "#000000"
+    );
     ctx.restore();
   }
 
