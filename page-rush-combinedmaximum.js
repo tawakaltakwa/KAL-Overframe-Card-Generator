@@ -515,4 +515,32 @@ document.querySelectorAll("input, select, textarea").forEach((element) => {
   element.addEventListener(element.tagName === "INPUT" && element.type === "file" ? "change" : "input", renderCard);
   if (element.type === "radio") element.addEventListener("change", renderCard);
 });
+
+const ruleCInput = $("rule-c");
+const nameLInput = $("name-l");
+const nameRInput = $("name-r");
+let lastAutoRuleC = ruleCInput ? ruleCInput.value : "";
+
+function buildRuleCText() {
+  const suffixL = cards.find((card) => card.key === "l")?.suffix || "";
+  const suffixR = cards.find((card) => card.key === "r")?.suffix || "";
+  const nameL = nameLInput ? nameLInput.value.trim() : "";
+  const nameR = nameRInput ? nameRInput.value.trim() : "";
+  return `You can Maximum Summon this card together with "${nameL}${suffixL}" dan "${nameR}${suffixR}".`;
+}
+
+function syncRuleC() {
+  if (!ruleCInput) return;
+  const next = buildRuleCText();
+  if (ruleCInput.value === lastAutoRuleC || !ruleCInput.value.trim()) {
+    ruleCInput.value = next;
+  }
+  lastAutoRuleC = next;
+  renderCard();
+}
+
+[nameLInput, nameRInput].forEach((el) => {
+  if (el) el.addEventListener("input", syncRuleC);
+});
+syncRuleC();
 document.fonts.ready.then(renderCard);
