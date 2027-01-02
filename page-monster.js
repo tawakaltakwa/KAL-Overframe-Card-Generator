@@ -552,8 +552,8 @@ function drawMonsterTextBoxContent(preset, linkCount) {
 
 async function renderCard() {
   const preset = MONSTER_PRESETS[presetSelect.value] || MONSTER_PRESETS.normal;
-  const bgSrc = customBgUrl || "hutan2.png";
-  const charSrc = customCharUrl || "anglingdharma1.webp";
+  const bgSrc = customBgUrl || "gambar/hutan2.png";
+  const charSrc = customCharUrl || "gambar/anglingdharma1.webp";
 
   charZoomGroup.classList.toggle("hidden", charModeSelect.value !== "manual");
   charZoomLevel.value = String(Math.round(charZoom * 100));

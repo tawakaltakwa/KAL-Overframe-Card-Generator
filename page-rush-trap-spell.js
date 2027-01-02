@@ -405,8 +405,8 @@ async function renderCard() {
   const spellType = SPELL_TYPES[spellTypeKey];
 
   const [defaultBgImg, defaultCharImg, frameImg, tbImg, orbImg, spellIconImg, legendImg] = await Promise.all([
-    state.bgImg ? Promise.resolve(state.bgImg) : loadImage("hutan1.png"),
-    state.charImg ? Promise.resolve(state.charImg) : loadImage("anglingdharma3.webp"),
+    state.bgImg ? Promise.resolve(state.bgImg) : loadImage("gambar/hutan1.png"),
+    state.charImg ? Promise.resolve(state.charImg) : loadImage("gambar/anglingdharma3.webp"),
     loadImage(preset.frame),
     loadImage(preset.textbox),
     loadImage(preset.orb),

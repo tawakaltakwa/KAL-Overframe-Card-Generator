@@ -397,8 +397,8 @@ function drawDescription(descText) {
 
 async function renderCard() {
   const preset = PRESETS[presetSelect.value] || PRESETS["normal-spell"];
-  const bgSrc = customBgUrl || "hutan1.png";
-  const charSrc = customCharUrl || "anglingdharma3.webp";
+  const bgSrc = customBgUrl || "gambar/hutan1.png";
+  const charSrc = customCharUrl || "gambar/anglingdharma3.webp";
 
   charZoomGroup.classList.toggle("hidden", charModeSelect.value !== "manual");
   charZoomLevel.value = String(Math.round(charZoom * 100));

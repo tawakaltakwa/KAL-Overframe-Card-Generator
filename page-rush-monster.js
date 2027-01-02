@@ -495,8 +495,8 @@ async function renderCard() {
       : preset.textbox;
 
   const [defaultBgImg, defaultCharImg, frameImg, tbImg, orbImg, legendImg] = await Promise.all([
-    state.bgImg ? Promise.resolve(state.bgImg) : loadImage("hutan2.png"),
-    state.charImg ? Promise.resolve(state.charImg) : loadImage("anglingdharma1.webp"),
+    state.bgImg ? Promise.resolve(state.bgImg) : loadImage("gambar/hutan2.png"),
+    state.charImg ? Promise.resolve(state.charImg) : loadImage("gambar/anglingdharma1.webp"),
     loadImage(preset.frame),
     loadImage(textboxSrc),
     loadImage(orbSrc),

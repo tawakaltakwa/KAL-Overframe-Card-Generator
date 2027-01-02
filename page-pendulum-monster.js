@@ -657,8 +657,8 @@ function drawPendulumTextBoxContent(preset, layout, scaleLeftImg, scaleRightImg,
 async function renderCard() {
   const preset = PENDULUM_PRESETS[presetSelect.value] || PENDULUM_PRESETS.effect;
   const layout = TEXTBOX_LAYOUTS[textboxPresetSelect.value] || TEXTBOX_LAYOUTS.pendulum1;
-  const bgSrc = customBgUrl || "hutan2.png";
-  const charSrc = customCharUrl || "anglingdharma2.webp";
+  const bgSrc = customBgUrl || "gambar/hutan2.png";
+  const charSrc = customCharUrl || "gambar/anglingdharma2.webp";
 
   charZoomGroup.classList.toggle("hidden", charModeSelect.value !== "manual");
   charZoomLevel.value = String(Math.round(charZoom * 100));
